@@ -195,7 +195,6 @@
   }
   .theme-label{font-size:12px;font-weight:900;letter-spacing:.08em;color:var(--ink-soft);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
   .theme-label svg{width:16px;height:16px;color:var(--accent)}
-  .theme-options{display:flex;gap:8px;flex-wrap:wrap;flex:1}
   .theme-btn{
     display:inline-flex;align-items:center;gap:8px;
     border:1.5px solid var(--line);background:var(--surface-2);color:var(--ink);
@@ -203,10 +202,10 @@
     font-size:13px;font-weight:800;line-height:1;
   }
   .theme-btn:active{transform:scale(.97)}
-  .theme-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
   .theme-btn .swatches{display:inline-flex;align-items:center;flex:none}
   .theme-btn .swatches i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.25);margin-left:-6px;display:block}
   .theme-btn .swatches i:first-child{margin-left:0}
+  .theme-cycle .cycle-icon{width:14px;height:14px;color:var(--ink-faint);flex:none;margin-left:2px}
   @media (max-width:420px){ .theme-btn{font-size:12.5px;padding-right:11px} }
 
   /* ---------- progress ---------- */
@@ -282,10 +281,8 @@
   .revive-toast{
     position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;
     background:var(--teal);color:#fff;font-size:13px;font-weight:800;
-    padding:8px 14px;border-radius:14px;box-shadow:var(--shadow);
-    display:none;white-space:normal;pointer-events:none;
-    width:max-content;max-width:92%;text-align:center;line-height:1.5;
-    overflow-wrap:anywhere;
+    padding:8px 14px;border-radius:999px;box-shadow:var(--shadow);
+    display:none;white-space:nowrap;pointer-events:none;
   }
   .revive-toast.show{display:block;animation:overlayIn .3s ease-out}
 
@@ -404,6 +401,57 @@
     .btn:active{transform:none}
   }
 
+  /* ---------- cat tiles / special tiles ---------- */
+  .tile.cat{flex-direction:column;padding:0;gap:0}
+  .tile.cat svg{width:100%;height:100%;flex:none;filter:drop-shadow(0 1px 1px rgba(60,40,10,.18))}
+  .tile.cat .cat-val{
+    position:absolute;top:3px;left:4px;font-size:clamp(10px,2.8vw,13px);font-weight:800;
+    color:rgba(74,58,38,.88);font-family:"M PLUS Rounded 1c",sans-serif;line-height:1.3;
+    background:rgba(255,255,255,.75);padding:0 5px;border-radius:999px;
+  }
+  .tile.sp-wild,.tile.sp-bomb,.tile.sp-ice{flex-direction:column;gap:1px;padding:2px}
+  .tile.sp-wild>svg,.tile.sp-bomb>svg,.tile.sp-ice>svg{width:64%;height:64%;flex:none}
+  .tile.sp-wild{background:linear-gradient(135deg,#f9a8d4,#fde68a 35%,#86efac 65%,#7dd3fc);color:#3b2f13}
+  .tile.sp-bomb{background:#33302e;color:#ffd43b}
+  .tile.sp-ice{background:linear-gradient(160deg,#dff3fb,#a8d8ef);color:#175d7d}
+  .tile .sp-label{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;font-size:clamp(11px,3.4vw,16px)}
+  .tile.boom{animation:boomFlash .5s ease-out}
+  @keyframes boomFlash{0%{box-shadow:0 0 0 0 rgba(255,120,40,.9);transform:scale(1.25)}100%{box-shadow:0 0 0 18px rgba(255,120,40,0);transform:scale(1)}}
+
+  /* ---------- mode bar / stage banner ---------- */
+  .mode-bar{display:flex;gap:6px;align-items:center;flex:none}
+  .mode-tab{
+    flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--ink-soft);
+    border-radius:999px;min-height:38px;font-size:13.5px;font-weight:900;padding:0 10px;
+  }
+  .mode-tab[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .mode-tab:active{transform:scale(.97)}
+  .stage-banner{
+    display:none;background:var(--teal-soft);border:1px solid var(--teal);border-radius:12px;
+    padding:7px 12px;flex:none;align-items:center;gap:10px;flex-wrap:wrap;
+  }
+  .stage-banner.show{display:flex}
+  .stage-banner .sb-name{font-weight:900;font-size:13px;color:var(--teal)}
+  .stage-banner .sb-goal{font-size:12px;font-weight:700;color:var(--ink);flex:1;min-width:120px}
+  .stage-banner .sb-left{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:13px;color:var(--accent);white-space:nowrap}
+  .overlay-stars{font-size:30px;letter-spacing:.18em;color:var(--gold);min-height:36px;display:none}
+  .overlay-stars.show{display:block}
+  .overlay-stars .off{color:var(--line)}
+
+  /* ---------- stage select ---------- */
+  .stage-grid{display:flex;flex-direction:column;gap:8px}
+  .stage-card{
+    display:flex;align-items:center;gap:11px;text-align:left;width:100%;
+    background:var(--surface-2);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-height:56px;
+  }
+  .stage-card:active{transform:scale(.98)}
+  .stage-card .sc-num{width:34px;height:34px;flex:none;border-radius:50%;background:var(--surface);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:16px;color:var(--ink-soft)}
+  .stage-card .sc-main{flex:1;min-width:0}
+  .stage-card .sc-name{font-weight:900;font-size:14.5px;line-height:1.3}
+  .stage-card .sc-goal{font-size:11.5px;color:var(--ink-soft);font-weight:700;margin-top:1px;line-height:1.45}
+  .stage-card .sc-stars{flex:none;color:var(--gold);font-size:15px;letter-spacing:.08em}
+  .stage-card .sc-stars .off{color:var(--line)}
+
   /* ---------- app layout: single screen, no page scroll ---------- */
   html,body{height:100%}
   body{
@@ -440,8 +488,7 @@
   }
   .theme-label{font-size:11px;gap:4px}
   .theme-label svg{width:14px;height:14px}
-  .theme-options{flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .theme-options::-webkit-scrollbar{display:none}
+  .theme-cycle{margin-right:auto}
   .theme-btn{min-height:32px;padding:3px 9px 3px 6px;font-size:11.5px;gap:5px;white-space:nowrap}
   .theme-btn .swatches i{width:12px;height:12px;border-width:1.5px}
   .theme-bar .icon-btn{width:32px;height:32px;min-width:32px;min-height:32px}
@@ -514,8 +561,8 @@
 
   <div class="top">
     <div class="title-block">
-      <h1><span id="titleText">数字パズル</span> <span class="num">2048</span></h1>
-      <p id="subtitle">同じ数字をくっつけて大きくしよう。<br>目標は <b>2048</b> のタイルを作ること。</p>
+      <h1><span id="titleText">数字パズルゲーム</span></h1>
+      <p id="subtitle">ねこ同士をくっつけて進化させよう。<br>目標は <b>2048</b> を作ること。</p>
     </div>
     <div class="scores">
       <div class="score-box">
@@ -547,15 +594,18 @@
     </div>
   </div>
 
+  <div class="mode-bar" role="group" aria-label="モード" id="modeBar">
+    <button type="button" class="mode-tab" id="modeNormalBtn" aria-pressed="true">通常モード</button>
+    <button type="button" class="mode-tab" id="modeStageBtn" aria-pressed="false">ステージモード</button>
+    <button type="button" class="btn" id="stageSelectBtn" style="display:none;min-height:38px;font-size:13px">ステージ選択</button>
+  </div>
+
   <div class="theme-bar" id="themeBar">
     <span class="theme-label" id="themeLabel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.15" fill="currentColor" stroke="none"/><circle cx="12" cy="7.5" r="1.15" fill="currentColor" stroke="none"/><circle cx="15.5" cy="10" r="1.15" fill="currentColor" stroke="none"/><path d="M12 21a2.6 2.6 0 0 0 2.6-2.6c0-.8-.4-1.4-.9-1.9-.5-.6-.7-1-.7-1.7"/></svg>
       <span id="themeLabelText">テーマ</span>
     </span>
-    <button type="button" class="theme-btn" id="themeCycleBtn" aria-label="テーマ">
-      <span class="swatches" aria-hidden="true" id="themeCycleSwatches"><i style="background:#f6ead2"></i><i style="background:#f5a65b"></i><i style="background:#e8634a"></i><i style="background:#0f766e"></i></span>
-      <span data-theme-name="classic" id="themeCycleName">クラシック</span>
-    </button>
+    <button type="button" class="theme-btn theme-cycle" id="themeCycleBtn" aria-label="テーマ：クラシック"><span class="swatches" id="themeCycleSwatches" aria-hidden="true"><i style="background:#f6ead2"></i><i style="background:#f5a65b"></i><i style="background:#e8634a"></i><i style="background:#0f766e"></i></span><span id="themeCycleName">クラシック</span><svg class="cycle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></button>
     <button class="btn icon-btn" id="soundBtn" type="button" aria-pressed="true" aria-label="音あり">
       <svg id="soundOnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9.4 9.4 0 0 1 0 13"/></svg>
       <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:none"><path d="M11 5 6 9H2v6h4l5 4z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
@@ -578,11 +628,18 @@
     <div class="seg-labels" id="trackLabels"></div>
   </div>
 
+  <div class="stage-banner" id="stageBanner">
+    <span class="sb-name" id="sbName"></span>
+    <span class="sb-goal" id="sbGoal"></span>
+    <span class="sb-left" id="sbLeft"></span>
+  </div>
+
   <div class="board-wrap">
     <div class="board" id="board" role="application" aria-label="ゲーム盤面。スワイプか矢印キーでタイルを動かします"></div>
     <div class="overlay" id="overlay">
       <div class="box">
         <div class="final-score" id="overlayScore"></div>
+        <div class="overlay-stars" id="overlayStars" aria-hidden="true"></div>
         <h2 id="overlayTitle">ゲームオーバー</h2>
         <p id="overlayText"></p>
         <div class="btns">
@@ -593,7 +650,7 @@
           </button>
           <button class="btn" id="overlaySubBtn" type="button" style="display:none">このまま続ける</button>
         </div>
-        <p class="revive-note" id="reviveNote" style="display:none">広告を見ると、詰む少し手前の状態から<br>スコア・盤面そのままで再開できます。</p>
+        <p class="revive-note" id="reviveNote" style="display:none">広告を見ると、詰む少し手前（5手前）の状態に巻き戻して再開できます。<br>スコア・盤面もその時点のものに戻ります。復活は1ゲームに3回まで。</p>
       </div>
     </div>
     <div class="revive-toast" id="reviveToast" role="status"></div>
@@ -608,7 +665,7 @@
       <div class="ad-creative">
         <div class="ad-play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></div>
         <div class="ad-title" id="adTitle">ここに広告が入ります</div>
-        <div class="ad-desc" id="adDesc">広告を表示しています。見終わると復活できます。</div>
+        <div class="ad-desc" id="adDesc">ここに動画広告が流れます。最後まで見終わると復活できます。</div>
       </div>
       <div class="ad-progress"><div class="ad-progress-bar" id="adProgressBar"></div></div>
       <div class="ad-body">
@@ -624,7 +681,7 @@
   <div class="ad-modal" id="storeModal" role="dialog" aria-modal="true" aria-label="広告を消す（課金）">
     <div class="ad-card">
       <div class="ad-head">
-        <span class="ad-badge" id="storeBadge">アプリ内課金</span>
+        <span class="ad-badge" id="storeBadge">課金</span>
         <span class="ad-count" id="storeKind">買い切り</span>
       </div>
       <div id="storeMain">
@@ -696,6 +753,21 @@
     <button type="button" class="down" data-dir="down" data-dir-label="down" aria-label="下へ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
   </div>
 
+  <div class="ad-modal" id="stageModal" role="dialog" aria-modal="true" aria-label="ステージ選択">
+    <div class="ad-card ranking-card">
+      <div class="ad-head">
+        <span class="ad-badge" id="stageBadge">ステージ選択</span>
+        <button class="help-close" id="stageCloseBtn" type="button" aria-label="閉じる">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="ranking-body">
+        <p class="ranking-note" id="stageNote">課題をクリアすると星が付きます。残り手数が多いほど星が増えます（最大3つ）。ステージモードのスコアはベストやランキングには記録されず、復活は使えません。</p>
+        <div class="stage-grid" id="stageGrid"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="ad-modal" id="helpModal" role="dialog" aria-modal="true" aria-label="あそびかた">
     <div class="ad-card help-card">
       <div class="ad-head">
@@ -710,18 +782,21 @@
     <ol id="howtoList">
       <li>盤面を<b>スワイプ</b>（PCは矢印キー）すると、タイルが全部その方向へ滑ります。</li>
       <li>同じ数字どうしがぶつかると<b>合体して2倍</b>になります。2＋2＝4、4＋4＝8…</li>
-      <li>1手ごとに新しいタイル（2か4）が空きマスに現れます。</li>
+      <li>1手ごとに新しいタイル（2か4）が空きマスに現れます。まれに、特殊タイル（ワイルド／ボム／こおり）に化けることもあります。</li>
       <li><b>2048</b>を作ればクリア。動かせる手がなくなるとゲームオーバーです。</li>
-      <li>ゲームオーバーになっても、<b>広告を見れば5手前</b>から復活できます。スコアと経過時間もその時点のものに戻ります（復活は1ゲーム3回まで）。</li>
+      <li>ゲームオーバーになっても、<b>広告を見れば5手前</b>から復活できます（1ゲームに3回まで）。スコアと経過時間もその時点のものに戻ります。</li>
       <li>「もう一度あそぶ」で再スタートするときは、<b>3回に1回</b>広告が表示されてから新しいゲームが始まります。</li>
       <li>上の<b>テーマ</b>から、盤面とタイルの色をいつでも切り替えられます。プレイ中の盤面やスコアはそのまま引き継がれます。</li>
       <li>「<b>広告を消す</b>」を購入すると、再スタート時の広告がなくなり、復活も広告なしで使えるようになります。</li>
       <li>上の<b>ランキング</b>ボタンから、これまでのスコア順位を確認できます。ゲームオーバーになると自動で記録されます。</li>
+      <li>タイルは<b>ねこの姿</b>で表示されます。同じねこ同士が合体すると数値が2倍になり、姿も変わります。タイル左上の数字で大きさが分かります。</li>
+      <li><b>特殊タイル</b>：<b>ワイルド</b>はどの数字とも合体できます。<b>ボム</b>同士が合体すると爆発して周囲8マスを消します（爆発で+100点、周囲の数字タイルはその数値ぶん、こおりは+20点、特殊タイルは+50点）。<b>こおり</b>は動かない障害物で、爆発でとけます。</li>
+      <li><b>ステージモード</b>：手数制限つきの課題ステージが8つあります。クリアすると残り手数に応じて星（最大3つ）が付きます。ステージのスコアはベストやランキングには記録されず、復活も使えません。</li>
     </ol>
     <div class="chain" aria-hidden="true">
-      <div class="mini t2">2</div><span class="arrow">＋</span>
+      <div class="mini t2">2</div><span class="arrow">+</span>
       <div class="mini t2">2</div><span class="arrow">→</span>
-      <div class="mini t4">4</div><span class="arrow">＋</span>
+      <div class="mini t4">4</div><span class="arrow">+</span>
       <div class="mini t4">4</div><span class="arrow">→</span>
       <div class="mini t8">8</div><span class="arrow">→</span>
       <div class="mini t16">16</div><span class="arrow">→</span>
@@ -736,7 +811,7 @@
     </div>
   </section>
 
-  <p class="note" id="footerNote">遊んでみて「もっとこうしたい」があれば、App Storeのレビューで教えてください。</p>
+  <p class="note" id="footerNote">遊んでみて「もっとこうしたい」があれば教えてください。</p>
       </div>
     </div>
   </div>
@@ -747,7 +822,7 @@
 (function(){
   "use strict";
   var SIZE = 4;
-  var MILESTONES = [128, 256, 512, 1024, 2048];
+  var MILESTONES = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048];
 
   var boardEl = document.getElementById('board');
   var scoreEl = document.getElementById('score');
@@ -783,49 +858,10 @@
   var overPending = false, overTimerId = null;
   var GAME_OVER_DELAY = 1200;
   var REVIVE_BACK = 5;
-  var MAX_REVIVES = 3;
   var AD_SECONDS = 5;
   var adTimerId = null, adStartedAt = 0, reviveToastTimerId = null;
   var adMode = 'reward'; // 'reward' (復活) | 'interstitial' (再スタート時)
-  var REMOVE_ADS_KEY = 'suuji-puzzle-removeads-v1';
-  var adsRemoved = false; // 「広告を消す」購入済みかどうか（端末に保存）
-  try { adsRemoved = localStorage.getItem(REMOVE_ADS_KEY) === '1'; } catch(e){}
-  function saveRemoveAds(){ try { localStorage.setItem(REMOVE_ADS_KEY, adsRemoved ? '1' : '0'); } catch(e){} }
-
-  /* ---------- 状態の保存（ベスト・ランキング・進行中の盤面） ---------- */
-  var SAVE_KEY = 'suuji-puzzle-2048-save-v1';
-  function saveState(){
-    try {
-      var data = {
-        best: best,
-        rankSeq: rankSeq,
-        lastRankId: lastRankId,
-        ranking: ranking.map(function(e){
-          return { id: e.id, score: e.score, max: e.max, moves: e.moves, time: e.time, at: (e.at instanceof Date) ? e.at.toISOString() : e.at };
-        }),
-        game: null
-      };
-      if(grid && !over){
-        data.game = {
-          grid: clone(grid), score: score, moves: moves, merges: merges, revives: revives,
-          elapsed: currentElapsed(), history: history, wonOnce: wonOnce, keepPlaying: keepPlaying
-        };
-      }
-      localStorage.setItem(SAVE_KEY, JSON.stringify(data));
-    } catch(e){}
-  }
-  function loadState(){
-    try {
-      var raw = localStorage.getItem(SAVE_KEY);
-      if(!raw) return null;
-      var data = JSON.parse(raw);
-      if(!data || typeof data !== 'object') return null;
-      if(Array.isArray(data.ranking)){
-        data.ranking.forEach(function(e){ e.at = new Date(e.at); });
-      }
-      return data;
-    } catch(e){ return null; }
-  }
+  var adsRemoved = false; // 「広告を消す」購入済みかどうか（設定としてこの端末に保存される）
   var storeFresh = false, storeTimerId = null; // storeFresh: 購入直後かどうか（完了画面の文言切り替え用）
   var restartCount = 0;  // 再スタート回数。3回に1回インタースティシャル広告を出す
   var AD_EVERY = 3;
@@ -834,16 +870,294 @@
   var theme = 'classic';
   var audioCtx = null;
   var overlayKind = null; // 'win' | 'over' | null
-  var ranking = []; // ローカルランキング（端末に保存され、スコア順に保持）
+  var ranking = []; // 保存される記録（スコア順に保持、最大20件）
   var rankSeq = 0, lastRankId = 0;
   var overFinal = null;
+  var recordedEntryId = 0; // このプレイでランキングに記録済みのentry id（復活時の重複登録を防ぐ）
+
+  /* ---------- ねこ合体テーマ / 特殊タイル / ステージモード ---------- */
+  var MAX_REVIVES = 3; // 広告リバイブは1ゲーム3回まで
+  var gameMode = 'normal'; // 'normal' | 'stage'
+  var currentStageIdx = -1;
+  var stageStars = {}; // stageId -> 1..3
+  var stageModal = document.getElementById('stageModal');
+  var iceAge = {}; // 通常モードの氷の経過手数 "r,c" -> 手数（20手でとける）
+  var lastBoom = {}; // 爆発したマス "r,c" -> true（演出用）
+  var stageCleared = false;
+  // ねこの進化段階（2〜16384）。index = log2(value)-1。2048超えも段階ごとに姿が変わる
+  var CAT_VALUES = [2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384];
+  function catIndex(v){ var i = Math.round(Math.log2(v)) - 1; return Math.max(0, Math.min(CAT_VALUES.length - 1, i)); }
+  // 課題ステージ定義。board は初期配置（0=空き, 数値, 'W'=ワイルド, 'B'=爆弾, 'I'=氷）
+  var STAGES = [
+    { id: 1, ja: '32への第一歩', en: 'First Steps', goalType: 'tile', goal: 32, limit: 12,
+      board: [[16,16,0,0],[8,0,0,0],[8,0,0,0],[0,0,2,0]],
+      descJa: '16＋16で 32 を作ろう', descEn: 'Merge 16+16 to make 32' },
+    { id: 2, ja: 'スコア500への道', en: 'Road to 500', goalType: 'score', goal: 500, limit: 20,
+      board: [[16,16,32,32],[16,16,32,32],[8,8,16,16],[4,4,8,8]],
+      descJa: '20手以内にスコア500', descEn: 'Score 500 within 20 moves' },
+    { id: 3, ja: 'こおりの回廊', en: 'Icy Corridor', goalType: 'tile', goal: 128, limit: 18,
+      board: [[32,'I',32,0],[32,0,0,0],[16,16,0,0],[16,16,0,0]],
+      descJa: '氷は動かない障害物。128を作ろう', descEn: 'Ice never moves. Make 128' },
+    { id: 4, ja: 'ワイルドの力', en: 'Wild Power', goalType: 'tile', goal: 128, limit: 12,
+      board: [[32,'W',0,0],[64,0,0,0],[0,0,8,8],[0,0,0,0]],
+      descJa: 'ワイルドはどの数字とも合体できる', descEn: 'Wild merges with any number' },
+    { id: 5, ja: 'ボムで一掃', en: 'Bomb Sweep', goalType: 'score', goal: 300, limit: 15,
+      board: [['B','B',32,32],[16,16,8,8],[8,8,4,4],[4,4,2,2]],
+      descJa: '爆弾同士の合体で周囲を消そう', descEn: 'Merge two bombs to blast the area' },
+    { id: 6, ja: '氷と爆弾', en: 'Ice & Bombs', goalType: 'tile', goal: 64, limit: 20,
+      board: [[16,'I',16,16],[16,'I',0,0],['B','B',16,16],[16,0,0,0]],
+      descJa: '爆発で氷をとかして 64 を作ろう', descEn: 'Blast the ice away and make 64' },
+    { id: 7, ja: '大きな進化', en: 'Big Evolution', goalType: 'tile', goal: 256, limit: 30,
+      board: [[64,64,128,0],[64,32,32,0],[32,32,16,16],[0,16,16,0]],
+      descJa: '256 を作ろう', descEn: 'Make 256' },
+    { id: 8, ja: '512への挑戦', en: '512 Challenge', goalType: 'tile', goal: 512, limit: 40,
+      board: [[128,128,0,0],[128,128,0,0],[64,64,'W',0],[32,32,'B','B']],
+      descJa: '特殊タイル総動員で 512 を作ろう', descEn: 'Use every special tile to make 512' }
+  ];
+  // ステージでも特殊タイル（ワイルド／ボム）が低確率で出現する
+  STAGES.forEach(function(s){ s.allowSpecialSpawn = true; });
+  function stageName(s){ return lang === 'en' ? s.en : s.ja; }
+  function stageGoalText(s){
+    if(lang === 'en') return (s.goalType === 'tile' ? 'Make a ' + s.goal + ' tile' : 'Score ' + s.goal) + ' · ' + s.limit + ' moves';
+    return (s.goalType === 'tile' ? s.goal + ' のタイルを作る' : 'スコア ' + s.goal) + ' ・ ' + s.limit + '手以内';
+  }
+
+  /* ---------- ねこの一体イラスト（SVG・段階ごとに描き分け） ---------- */
+  // ねこの絵はA案（現行デザイン）に固定
+  function catSVGA(idx){
+    var line = '#4a3a26', pink = '#f7a8b8', gold = '#e8a91c';
+    // 2048超えは毛色から変わる（4096=金色、8192=ピンク、16384以上=宇宙色）
+    var fur = idx === 11 ? '#ffe6a8' : idx === 12 ? '#ffdff3' : idx >= 13 ? '#3a3663' : '#ffffff';
+    var face = idx >= 13 ? '#f4efff' : line; // 暗い毛色では顔パーツを明るい色にする
+    var acc = '';
+    if(idx >= 1) acc += '<rect x="15" y="35" width="18" height="4" rx="2" fill="#e7547e"/>'; // 首輪
+    if(idx >= 2) acc += '<circle cx="24" cy="41" r="2.6" fill="' + gold + '" stroke="' + line + '" stroke-width="0.7"/>'; // 鈴
+    if(idx === 3) acc += '<path d="M36 8 l5 -3 -1 6 4 3 -6 1 -2 5 -2 -5 z" fill="#e7547e"/>'; // リボン
+    if(idx === 4) acc += '<path d="M13 36 q11 6 22 0 l0 5 q-11 5 -22 0 z" fill="#2a9d8f"/>'; // マフラー
+    if(idx === 5) acc += '<g fill="none" stroke="' + line + '" stroke-width="1.6"><circle cx="17.5" cy="24" r="4.6"/><circle cx="30.5" cy="24" r="4.6"/><path d="M22 24 h4 M13 22 l-3 -2 M35 22 l3 -2"/></g>'; // めがね
+    if(idx === 6) acc += '<path d="M17 9 L24 -4 L31 9 z" fill="#7c5cd6"/><circle cx="24" cy="-4" r="2.4" fill="' + gold + '"/><path d="M19 4 l2 2 M24 1 l0 3 M29 4 l-2 2" stroke="#fff" stroke-width="1.2"/>'; // とんがり帽子
+    if(idx === 7) acc += '<path d="M6 20 q-4 14 3 22 l6 0 q-4 -12 -3 -22 z" fill="#c92a2a"/><path d="M42 20 q4 14 -3 22 l-6 0 q4 -12 3 -22 z" fill="#c92a2a"/>'; // マント
+    if(idx === 8) acc += '<path d="M16 8 l2 -6 4 4 2 -7 2 7 4 -4 2 6 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/>'; // 王冠（小）
+    if(idx === 9) acc += '<path d="M14 9 l2 -8 5 5 3 -8 3 8 5 -5 2 8 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/><circle cx="24" cy="4" r="1.8" fill="#e7547e"/>'; // 王冠＋宝石
+    if(idx === 10) acc += '<ellipse cx="24" cy="-6" rx="8" ry="2.6" fill="none" stroke="' + gold + '" stroke-width="2"/>'
+      + '<path d="M14 9 l2 -8 5 5 3 -8 3 8 5 -5 2 8 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/><circle cx="24" cy="4" r="1.8" fill="#7dd3fc"/>'
+      + '<path d="M5 16 q-6 8 -2 16 l7 -2 q-3 -8 -1 -14 z" fill="#cfe8ff" stroke="' + line + '" stroke-width="0.8"/>'
+      + '<path d="M43 16 q6 8 2 16 l-7 -2 q3 -8 1 -14 z" fill="#cfe8ff" stroke="' + line + '" stroke-width="0.8"/>'
+      + '<path d="M40 -2 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1 z" fill="' + gold + '"/><path d="M6 30 l.8 2.4 2.4.8 -2.4.8 -.8 2.4 -.8 -2.4 -2.4 -.8 2.4 -.8 z" fill="' + gold + '"/>'; // 天使の輪＋翼＋きらきら
+    if(idx === 11) acc += '<path d="M13 10 l2 -10 5 6 4 -9 4 9 5 -6 2 10 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/><circle cx="19" cy="3" r="1.7" fill="#e7547e"/><circle cx="24" cy="0" r="1.9" fill="#7dd3fc"/><circle cx="29" cy="3" r="1.7" fill="#e7547e"/>'
+      + '<path d="M40 -2 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1 z" fill="' + gold + '"/><path d="M6 30 l.8 2.4 2.4.8 -2.4.8 -.8 2.4 -.8 -2.4 -2.4 -.8 2.4 -.8 z" fill="' + gold + '"/>'; // 4096：大きな王冠＋宝石3つ＋きらきら
+    if(idx === 12) acc += '<circle cx="24" cy="24" r="22" fill="none" stroke="#f87171" stroke-width="1.9"/><circle cx="24" cy="24" r="19.2" fill="none" stroke="#fbbf24" stroke-width="1.9"/><circle cx="24" cy="24" r="16.4" fill="none" stroke="#34d399" stroke-width="1.9"/>'
+      + '<path d="M14 9 l2 -8 5 5 3 -8 3 8 5 -5 2 8 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/><circle cx="24" cy="4" r="1.8" fill="#c084fc"/>'
+      + '<path d="M40 -2 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1 z" fill="#f472b6"/><path d="M6 30 l.8 2.4 2.4.8 -2.4.8 -.8 2.4 -.8 -2.4 -2.4 -.8 2.4 -.8 z" fill="#38bdf8"/>'; // 8192：虹のオーラ＋王冠
+    if(idx >= 13) acc += '<path d="M14 9 l2 -8 5 5 3 -8 3 8 5 -5 2 8 z" fill="' + gold + '" stroke="' + line + '" stroke-width="0.8"/><circle cx="24" cy="4" r="1.8" fill="#7dd3fc"/>'
+      + '<path d="M40 -2 l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1 z" fill="#ffffff"/><path d="M6 30 l.8 2.4 2.4.8 -2.4.8 -.8 2.4 -.8 -2.4 -2.4 -.8 2.4 -.8 z" fill="#ffd43b"/>'; // 16384以上：王冠＋星のきらきら
+    var stripes = '';
+    var stripeCol = idx >= 13 ? '#8f86c9' : '#d8c9ae';
+    if(idx >= 4){ var n = Math.min(idx - 3, 3); for(var i = 0; i < n; i++){ stripes += '<rect x="' + (20 + i * 4) + '" y="11" width="2" height="4" fill="' + stripeCol + '"/>'; } }
+    if(idx >= 13) stripes += '<circle cx="11" cy="17" r="1" fill="#ffffff"/><circle cx="36.5" cy="16" r="0.9" fill="#ffd43b"/><circle cx="11" cy="34.5" r="0.9" fill="#ffd43b"/><circle cx="36.5" cy="34" r="1" fill="#ffffff"/>'; // 宇宙色の毛に星屑
+    var eyes = (idx % 3 === 2)
+      ? '<path d="M13 24 q4 -3.4 8 0 M27 24 q4 -3.4 8 0" fill="none" stroke="' + face + '" stroke-width="1.8" stroke-linecap="round"/>'
+      : '<circle cx="17.5" cy="24" r="1.9" fill="' + face + '"/><circle cx="30.5" cy="24" r="1.9" fill="' + face + '"/>';
+    var scale = 1.0 + idx * 0.006;
+    return '<svg viewBox="1 -11 46 54" aria-hidden="true" shape-rendering="geometricPrecision">'
+      + '<g transform="translate(24 24) scale(' + scale.toFixed(3) + ') translate(-24 -24)">'
+      + acc
+      + '<path d="M11 15 L15 3 L23 11 Z" fill="' + fur + '" stroke="' + line + '" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M37 15 L33 3 L25 11 Z" fill="' + fur + '" stroke="' + line + '" stroke-width="1.4" stroke-linejoin="round"/>'
+      + '<path d="M14 13 L16 7 L20 11 Z" fill="' + pink + '"/><path d="M34 13 L32 7 L28 11 Z" fill="' + pink + '"/>'
+      + '<rect x="8" y="11" width="32" height="27" rx="11" fill="' + fur + '" stroke="' + line + '" stroke-width="1.4"/>'
+      + stripes + eyes
+      + '<path d="M22.4 29.4 q1.6 1.4 3.2 0" fill="none" stroke="' + face + '" stroke-width="1.3" stroke-linecap="round"/>'
+      + '<circle cx="24" cy="28" r="1.1" fill="' + pink + '"/>'
+      + '<path d="M4 24 h7 M5 29 l6 -1 M44 24 h-7 M43 29 l-6 -1" stroke="' + face + '" stroke-width="1.1" stroke-linecap="round"/>'
+      + '<circle cx="12.5" cy="29" r="2.1" fill="' + pink + '" opacity="0.65"/><circle cx="35.5" cy="29" r="2.1" fill="' + pink + '" opacity="0.65"/>'
+      + '</g></svg>';
+  }
+  function catSVG(idx){ return catSVGA(idx); }
+
+  function bombSVG(){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">'
+      + '<path d="M30 8 q6 -6 10 -2" fill="none" stroke="#e8a91c" stroke-width="2.4" stroke-linecap="round"/>'
+      + '<path d="M40 4 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 z" fill="#ffd43b"/>'
+      + '<rect x="19" y="9" width="10" height="6" rx="2" fill="#6b6259"/>'
+      + '<circle cx="24" cy="29" r="15" fill="#33302e" stroke="#141210" stroke-width="1.6"/>'
+      + '<path d="M13 15 L16 6 L22 12 Z" fill="#33302e" stroke="#141210" stroke-width="1.2"/><path d="M35 15 L32 6 L26 12 Z" fill="#33302e" stroke="#141210" stroke-width="1.2"/>'
+      + '<circle cx="18.5" cy="27" r="1.8" fill="#fff"/><circle cx="29.5" cy="27" r="1.8" fill="#fff"/>'
+      + '<path d="M21 33 q3 2.4 6 0" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>'
+      + '<ellipse cx="17" cy="21" rx="4.4" ry="2.8" fill="#fff" opacity="0.35" transform="rotate(-24 17 21)"/></svg>';
+  }
+  function iceSVG(){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">'
+      + '<rect x="6" y="6" width="36" height="36" rx="7" fill="#bfe6f7" stroke="#5aa7cc" stroke-width="1.8"/>'
+      + '<g opacity="0.75"><path d="M15 17 L18 10 L23 15 Z" fill="#eaf7ff"/><path d="M33 17 L30 10 L25 15 Z" fill="#eaf7ff"/>'
+      + '<rect x="13" y="14" width="22" height="19" rx="8" fill="#eaf7ff"/></g>'
+      + '<circle cx="19.5" cy="23" r="1.6" fill="#175d7d"/><circle cx="28.5" cy="23" r="1.6" fill="#175d7d"/>'
+      + '<path d="M21 28 q3 2 6 0" fill="none" stroke="#175d7d" stroke-width="1.3" stroke-linecap="round"/>'
+      + '<path d="M10 12 l10 8 M38 10 l-8 10 M12 38 l9 -7" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity="0.8"/></svg>';
+  }
+  function wildSVG(){
+    return '<svg viewBox="0 0 48 48" aria-hidden="true">'
+      + '<circle cx="24" cy="24" r="19" fill="rgba(255,255,255,.55)"/>'
+      + '<path d="M24 4 l2.2 5.4 5.8.5 -4.4 3.8 1.4 5.7 -5 -3.2 -5 3.2 1.4 -5.7 -4.4 -3.8 5.8 -.5 z" fill="#e8a91c" stroke="#b7791f" stroke-width="1"/>'
+      + '<path d="M14 24 L17 15 L23 21 Z" fill="#fff" stroke="#4a3a26" stroke-width="1.2"/><path d="M34 24 L31 15 L25 21 Z" fill="#fff" stroke="#4a3a26" stroke-width="1.2"/>'
+      + '<rect x="13" y="20" width="22" height="18" rx="8" fill="#fff" stroke="#4a3a26" stroke-width="1.2"/>'
+      + '<circle cx="19.5" cy="28" r="1.7" fill="#4a3a26"/><circle cx="28.5" cy="28" r="1.7" fill="#4a3a26"/>'
+      + '<path d="M22 32.4 q2 1.6 4 0" fill="none" stroke="#4a3a26" stroke-width="1.2" stroke-linecap="round"/></svg>';
+  }
+
+  /* ---------- persistence: ベストスコアとランキングをこの端末に保存 ---------- */
+  var SAVE_KEY = 'suuji-puzzle-2048-save-v1';
+  function saveProgress(){
+    try{
+      var data = {
+        best: best,
+        stageStars: stageStars,
+        rankSeq: rankSeq,
+        lastRankId: lastRankId,
+        settings: { lang: lang, theme: theme, sound: soundOn, adsRemoved: adsRemoved },
+        ranking: ranking.map(function(e){
+          return {
+            id: e.id, score: e.score, max: e.max, moves: e.moves, time: e.time,
+            at: (e.at && typeof e.at.toISOString === 'function') ? e.at.toISOString() : null
+          };
+        })
+      };
+      window.localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    }catch(err){ /* 保存できない環境（プライベートモード等）では今まで通りメモリ内だけで動く */ }
+  }
+  function loadProgress(){
+    try{
+      var raw = window.localStorage.getItem(SAVE_KEY);
+      if(!raw) return;
+      var data = JSON.parse(raw);
+      if(!data || typeof data !== 'object') return;
+      if(typeof data.best === 'number' && isFinite(data.best) && data.best > 0) best = Math.floor(data.best);
+      if(data.stageStars && typeof data.stageStars === 'object'){
+        Object.keys(data.stageStars).forEach(function(k){
+          var n = Number(data.stageStars[k]);
+          if(isFinite(n) && n >= 1 && n <= 3) stageStars[k] = Math.floor(n);
+        });
+      }
+      if(data.settings && typeof data.settings === 'object'){
+        var st = data.settings;
+        if(st.lang === 'ja' || st.lang === 'en') lang = st.lang;
+        if(typeof st.theme === 'string' && THEME_SEG_COLORS[st.theme]) theme = st.theme;
+        if(typeof st.sound === 'boolean') soundOn = st.sound;
+        if(st.adsRemoved === true) adsRemoved = true;
+      }
+      try { if(window.localStorage.getItem(REMOVE_ADS_KEY) === '1') adsRemoved = true; } catch(err2){}
+      if(typeof data.rankSeq === 'number' && isFinite(data.rankSeq) && data.rankSeq > 0) rankSeq = Math.floor(data.rankSeq);
+      if(typeof data.lastRankId === 'number' && isFinite(data.lastRankId)) lastRankId = data.lastRankId;
+      if(Array.isArray(data.ranking)){
+        var loaded = [];
+        data.ranking.forEach(function(e){
+          if(!e || typeof e !== 'object') return;
+          var sc = Number(e.score), mx = Number(e.max), mv = Number(e.moves), tm = Number(e.time);
+          if(!isFinite(sc) || sc <= 0) return;
+          var atDate = e.at ? new Date(e.at) : new Date();
+          if(isNaN(atDate.getTime())) atDate = new Date();
+          var id = (typeof e.id === 'number' && isFinite(e.id)) ? e.id : 0;
+          loaded.push({
+            id: id,
+            score: sc,
+            max: isFinite(mx) ? mx : 0,
+            moves: isFinite(mv) ? mv : 0,
+            time: isFinite(tm) ? tm : 0,
+            at: atDate
+          });
+          if(id > rankSeq) rankSeq = id;
+        });
+        loaded.sort(function(a, b){ return b.score - a.score || b.max - a.max || a.moves - b.moves; });
+        ranking = loaded.slice(0, 20);
+      }
+    }catch(err){ /* 壊れた保存データは無視して新規スタートにする */ }
+  }
+
+  /* ---------- プレイ中の盤面の保存・復帰（開き直しても続きから遊べる） ---------- */
+  var GAME_KEY = 'suuji-puzzle-2048-game-v1';
+  function numOr(v, def){ var n = Number(v); return (isFinite(n) && n >= 0) ? Math.floor(n) : def; }
+  function clearGameSave(){ try{ window.localStorage.removeItem(GAME_KEY); }catch(err){} }
+  function persistGame(){
+    try{
+      if(!grid || over || overPending){ clearGameSave(); return; }
+      var data = {
+        mode: gameMode, stageIdx: currentStageIdx,
+        grid: grid, score: score, moves: moves, merges: merges, revives: revives,
+        elapsed: currentElapsed(), wonOnce: wonOnce, iceAge: iceAge,
+        history: history.slice(-REVIVE_BACK) // 復活に必要な直近分だけ保存する
+      };
+      window.localStorage.setItem(GAME_KEY, JSON.stringify(data));
+    }catch(err){ /* 保存できない環境では今まで通り新規スタートになる */ }
+  }
+  function validCell(v){
+    return v === 0 || v === 'W' || v === 'B' || v === 'I'
+      || (typeof v === 'number' && v >= 2 && v <= 131072 && (v & (v - 1)) === 0);
+  }
+  function validGrid(g){
+    if(!Array.isArray(g) || g.length !== SIZE) return null;
+    var out = [];
+    for(var r = 0; r < SIZE; r++){
+      if(!Array.isArray(g[r]) || g[r].length !== SIZE) return null;
+      var row = [];
+      for(var c = 0; c < SIZE; c++){ if(!validCell(g[r][c])) return null; row.push(g[r][c]); }
+      out.push(row);
+    }
+    return out;
+  }
+  function restoreGame(){
+    try{
+      var raw = window.localStorage.getItem(GAME_KEY);
+      if(!raw) return false;
+      var d = JSON.parse(raw);
+      if(!d || typeof d !== 'object') return false;
+      var g = validGrid(d.grid);
+      if(!g) return false;
+      var mode = d.mode === 'stage' ? 'stage' : 'normal';
+      var sIdx = numOr(d.stageIdx, -1);
+      if(mode === 'stage' && (sIdx < 0 || sIdx >= STAGES.length)) return false;
+      grid = g;
+      score = numOr(d.score, 0); moves = numOr(d.moves, 0); merges = numOr(d.merges, 0);
+      revives = Math.min(numOr(d.revives, 0), MAX_REVIVES);
+      gameMode = mode; currentStageIdx = mode === 'stage' ? sIdx : -1;
+      stageCleared = false;
+      wonOnce = d.wonOnce === true; keepPlaying = wonOnce; // 達成画面は出し直さず、そのまま続けられる状態で復帰
+      over = false; overPending = false; overlayKind = null; overFinal = null; recordedEntryId = 0;
+      iceAge = (d.iceAge && typeof d.iceAge === 'object') ? d.iceAge : {};
+      lastBoom = {}; lastNew = null; lastMerged = {};
+      elapsedBase = numOr(d.elapsed, 0);
+      history = [];
+      if(Array.isArray(d.history)){
+        d.history.forEach(function(h){
+          if(!h || typeof h !== 'object') return;
+          var hg = validGrid(h.grid);
+          if(!hg) return;
+          history.push({
+            grid: hg, score: numOr(h.score, 0), moves: numOr(h.moves, 0), merges: numOr(h.merges, 0),
+            elapsed: numOr(h.elapsed, 0),
+            iceAge: (h.iceAge && typeof h.iceAge === 'object') ? h.iceAge : {}
+          });
+        });
+      }
+      // すでに詰んでいる／終わっている盤面は復帰対象にしない
+      if(mode === 'normal' && !canMove()){ grid = null; return false; }
+      if(mode === 'stage'){
+        var s = STAGES[sIdx];
+        var cleared = s.goalType === 'tile' ? maxTile() >= s.goal : score >= s.goal;
+        if(cleared || moves >= s.limit || !canMove()){ grid = null; return false; }
+      }
+      overlay.classList.remove('show');
+      updateModeUI();
+      render(); startTimer();
+      return true;
+    }catch(err){ return false; }
+  }
 
   /* ---------- i18n ---------- */
   var I18N = {
     ja: {
       docTitle: '数字パズルゲーム',
-      titleText: '数字パズル',
-      subtitle: '同じ数字をくっつけて大きくしよう。<br>目標は <b>2048</b> のタイルを作ること。',
+      titleText: '数字パズルゲーム',
+      subtitle: 'ねこ同士をくっつけて進化させよう。<br>目標は <b>2048</b> を作ること。',
       newGame: '新しいゲーム',
       themeLabel: 'テーマ', themeAria: 'テーマ',
       themeClassic: 'クラシック', themeOcean: 'オーシャン', themeSakura: 'さくら', themeForest: 'フォレスト', themeNeon: 'ネオン',
@@ -859,13 +1173,13 @@
       overScore: function(s, max){ return 'SCORE ' + s + ' ／ 最大タイル ' + max; },
       reviveBtn: function(n){ return '広告を見て ' + n + '手前から復活'; },
       reviveAdBtn: function(n){ return n + '手前から復活する'; },
-      reviveNote: function(n){ return '広告を見ると、詰む少し手前（' + n + '手前）の状態から<br>スコア・盤面そのままで再開できます。'; },
+      reviveNote: function(n, left){ return '広告を見ると、詰む少し手前（' + n + '手前）の状態に巻き戻して再開できます。<br>スコア・盤面もその時点のものに戻ります。復活は1ゲームに' + MAX_REVIVES + '回まで（あと' + left + '回）。'; },
+      reviveLimitNote: '復活は1ゲームに' + MAX_REVIVES + '回までです。上限に達したため、このゲームではもう復活できません。',
       reviveToast: function(n){ return n + '手前から再開しました'; },
-      adLoadFailed: '広告の読み込みに失敗しました',
       adBadge: '広告',
       adTitle: 'ここに広告が入ります',
-      adDesc: '広告を表示しています。見終わると復活できます。',
-      adDescInt: '広告を表示しています。終わると新しいゲームが始まります。',
+      adDesc: 'ここに動画広告が流れます。最後まで見終わると復活できます。',
+      adDescInt: 'ここに広告が流れます。終わると新しいゲームが始まります。',
       adDoneInt: '広告が終わりました。新しいゲームを始められます。',
       startGame: 'ゲームをはじめる',
       adPlaying: '広告を再生中です。終わるまでお待ちください…',
@@ -873,9 +1187,10 @@
       adCancel: 'やめる', adReviveDefault: '復活する',
       adLeft: function(n){ return 'あと ' + n + ' 秒'; },
       adFinished: '広告終了',
+      adLoadFailed: '広告の読み込みに失敗しました',
       storeBtn: '広告を消す', storeBtnDone: '広告なし',
       storeAria: '広告を消す（課金）',
-      storeBadge: 'アプリ内課金', storeKind: '買い切り',
+      storeBadge: '課金', storeKind: '買い切り',
       storeTitle: '広告を消して、快適にあそぶ',
       storePrice: '¥500',
       storeBenefit1: '再スタート時の広告が出なくなります',
@@ -890,12 +1205,11 @@
       storeOwnedTitle: '広告なしが適用中です',
       storeOwnedDesc: 'このゲームでは広告は表示されません。復活も広告なしで使えます。',
       reviveFreeBtn: function(n){ return '広告なしで ' + n + '手前から復活'; },
-      reviveNoteFree: '購入済みのため、広告を見ずにそのまま復活できます。',
-      reviveLimitNote: '復活は1ゲーム3回までです。',
-      rankingBtn: 'ランキング',
-      rankingNote: 'これまでに遊んだゲームのスコア順です。ゲームオーバーになると自動で追加されます。',
+      reviveNoteFree: function(left){ return '購入済みのため、広告を見ずにそのまま復活できます。復活は1ゲームに' + MAX_REVIVES + '回まで（あと' + left + '回）。'; },
       gcViewBtn: 'Game Centerランキングを見る',
       gcNotSignedIn: 'Game Centerにサインインしていません。「設定 → Game Center」からサインインしてください',
+      rankingBtn: 'ランキング',
+      rankingNote: '保存されたスコア順です。ゲームオーバーになると自動で追加され、ページを閉じてもこの端末に残ります。',
       rankingEmpty: 'まだ記録がありません。<br>まずは1ゲーム、最後まで遊んでみてください。',
       rankingCount: function(n){ return n + ' 件の記録'; },
       rankingMeta: function(max, mv, time, at){ return '最大タイル ' + max + ' ・ ' + mv + '手 ・ ' + time + ' ・ ' + at; },
@@ -906,22 +1220,25 @@
       howtoItems: [
         '盤面を<b>スワイプ</b>（PCは矢印キー）すると、タイルが全部その方向へ滑ります。',
         '同じ数字どうしがぶつかると<b>合体して2倍</b>になります。2＋2＝4、4＋4＝8…',
-        '1手ごとに新しいタイル（2か4）が空きマスに現れます。',
+        '1手ごとに新しいタイル（2か4）が空きマスに現れます。まれに、特殊タイル（ワイルド／ボム／こおり）に化けることもあります。',
         '<b>2048</b>を作ればクリア。動かせる手がなくなるとゲームオーバーです。',
-        'ゲームオーバーになっても、<b>広告を見れば5手前</b>から復活できます。スコアと経過時間もその時点のものに戻ります（復活は1ゲーム3回まで）。',
+        'ゲームオーバーになっても、<b>広告を見れば5手前</b>から復活できます（1ゲームに3回まで）。スコアと経過時間もその時点のものに戻ります。',
         '「もう一度あそぶ」で再スタートするときは、<b>3回に1回</b>広告が表示されてから新しいゲームが始まります。',
         '上の<b>テーマ</b>から、盤面とタイルの色をいつでも切り替えられます。プレイ中の盤面やスコアはそのまま引き継がれます。',
         '「<b>広告を消す</b>」を購入すると、再スタート時の広告がなくなり、復活も広告なしで使えるようになります。',
-        '上の<b>ランキング</b>ボタンから、これまでのスコア順位を確認できます。ゲームオーバーになると自動で記録されます。'
+        '上の<b>ランキング</b>ボタンから、これまでのスコア順位を確認できます。ゲームオーバーになると自動で記録されます。',
+        'タイルは<b>ねこの姿</b>で表示されます。同じねこ同士が合体すると数値が2倍になり、姿も変わります。タイル左上の数字で大きさが分かります。',
+        '<b>特殊タイル</b>：<b>ワイルド</b>はどの数字とも合体できます。<b>ボム</b>はボム同士で合体すると爆発して周囲8マスを消します（爆発で+100点、周囲の数字タイルはその数値ぶん、こおりは+20点、特殊タイルは+50点）。<b>こおり</b>は動かず合体もしない障害物で、爆発でとけます（通常モードでは20手でもとけます）。特殊タイルは通常モードでも低確率で出現します。',
+        '<b>ステージモード</b>：手数制限つきの課題ステージが8つあります。「○手以内に指定タイルを作る」「スコア目標」など課題はさまざま。クリアすると残り手数に応じて星（最大3つ）が付きます。ステージのスコアはベストやランキングには記録されず、復活も使えません。',
       ],
       tip: 'コツ：いちばん大きい数字は<b>角に固定</b>して、そこから小さい順に並べていくと崩れにくくなります。',
       keySwipe: 'スワイプ', keyDpad: '方向ボタン',
-      footerNote: '遊んでみて「もっとこうしたい」があれば、App Storeのレビューで教えてください。'
+      footerNote: '遊んでみて「もっとこうしたい」があれば教えてください。'
     },
     en: {
       docTitle: 'Number Puzzle Game',
-      titleText: 'Number Puzzle',
-      subtitle: 'Merge matching numbers to grow them.<br>Your goal: make the <b>2048</b> tile.',
+      titleText: 'Number Puzzle Game',
+      subtitle: 'Merge cats together to evolve them.<br>Your goal: create <b>2048</b>.',
       newGame: 'New Game',
       themeLabel: 'Theme', themeAria: 'Theme',
       themeClassic: 'Classic', themeOcean: 'Ocean', themeSakura: 'Sakura', themeForest: 'Forest', themeNeon: 'Neon',
@@ -937,13 +1254,13 @@
       overScore: function(s, max){ return 'SCORE ' + s + ' / Max tile ' + max; },
       reviveBtn: function(n){ return 'Watch an ad to revive ' + n + ' moves back'; },
       reviveAdBtn: function(n){ return 'Revive ' + n + ' moves back'; },
-      reviveNote: function(n){ return 'Watch an ad to resume from just before you got stuck (' + n + ' moves back),<br>with your score and board as they were.'; },
+      reviveNote: function(n, left){ return 'Watch an ad to rewind to just before you got stuck (' + n + ' moves back).<br>Your score and board return to that point too. Revives: up to ' + MAX_REVIVES + ' per game (' + left + ' left).'; },
+      reviveLimitNote: 'Revives are limited to ' + MAX_REVIVES + ' per game — the limit has been reached for this game.',
       reviveToast: function(n){ return 'Resumed ' + n + ' moves back'; },
-      adLoadFailed: 'Failed to load the ad',
       adBadge: 'Ad',
       adTitle: 'Your ad will appear here',
-      adDesc: 'An ad is playing. Finishing it revives you.',
-      adDescInt: 'An ad is playing. A new game starts when it ends.',
+      adDesc: 'A video ad plays here. Watch to the end to revive.',
+      adDescInt: 'An ad plays here. When it ends, a new game starts.',
       adDoneInt: 'Ad finished. You can start a new game.',
       startGame: 'Start game',
       adPlaying: 'Ad playing. Please wait until it ends…',
@@ -951,9 +1268,10 @@
       adCancel: 'Cancel', adReviveDefault: 'Revive',
       adLeft: function(n){ return n + ' sec left'; },
       adFinished: 'Ad finished',
+      adLoadFailed: 'Failed to load the ad',
       storeBtn: 'Remove ads', storeBtnDone: 'No ads',
       storeAria: 'Remove ads (in-app purchase)',
-      storeBadge: 'In-App Purchase', storeKind: 'One-time',
+      storeBadge: 'Purchase', storeKind: 'One-time',
       storeTitle: 'Remove ads and play in comfort',
       storePrice: '¥500',
       storeBenefit1: 'No more ads when you restart',
@@ -968,12 +1286,11 @@
       storeOwnedTitle: 'No-ads is active',
       storeOwnedDesc: 'Ads will not appear in this game, and you can revive without watching an ad.',
       reviveFreeBtn: function(n){ return 'Revive ' + n + ' moves back (no ad)'; },
-      reviveNoteFree: 'You have removed ads, so you can revive right away without watching one.',
-      reviveLimitNote: 'You can revive up to 3 times per game.',
-      rankingBtn: 'Ranking',
-      rankingNote: 'Your past game scores, best first. A score is added automatically when a game ends.',
+      reviveNoteFree: function(left){ return 'You have removed ads, so you can revive right away without watching one. Revives: up to ' + MAX_REVIVES + ' per game (' + left + ' left).'; },
       gcViewBtn: 'View Game Center Leaderboard',
       gcNotSignedIn: 'Not signed in to Game Center. Sign in via Settings → Game Center',
+      rankingBtn: 'Ranking',
+      rankingNote: 'Your saved scores, best first. A score is added automatically when a game ends and stays on this device even after you close the page.',
       rankingEmpty: 'No scores yet.<br>Play a game to the end to appear here.',
       rankingCount: function(n){ return n + (n === 1 ? ' game' : ' games'); },
       rankingMeta: function(max, mv, time, at){ return 'Max tile ' + max + ' · ' + mv + ' moves · ' + time + ' · ' + at; },
@@ -984,17 +1301,20 @@
       howtoItems: [
         '<b>Swipe</b> the board (or use the arrow keys on PC) and all tiles slide in that direction.',
         'When two tiles with the same number touch, they <b>merge and double</b>. 2+2=4, 4+4=8…',
-        'After each move, a new tile (2 or 4) appears in an empty cell.',
+        'After each move, a new tile (2 or 4) appears in an empty cell — occasionally it turns into a special tile (Wild / Bomb / Ice) instead.',
         'Make <b>2048</b> to win. If no moves are left, it\'s game over.',
-        'Even after game over, you can <b>watch an ad to revive 5 moves back</b>. Your score and elapsed time also return to that point. (Up to 3 revives per game.)',
+        'Even after game over, you can <b>watch an ad to revive 5 moves back</b> (up to 3 times per game). Your score and elapsed time also return to that point.',
         'When you restart with "Play again", an ad appears <b>once every three restarts</b> before the new game begins.',
         'Use <b>Theme</b> above the board to switch the board and tile colors anytime — your current game and score carry over.',
         'Buy <b>Remove ads</b> and the restart ads disappear, and revives no longer need an ad.',
-        'Tap the <b>Ranking</b> button above to see your scores ranked. A score is added automatically when a game ends.'
+        'Tap the <b>Ranking</b> button above to see your scores ranked. A score is added automatically when a game ends.',
+        'Tiles are shown as <b>cats</b>. When two matching cats merge, the value doubles and the appearance changes. The number in the top-left corner of each tile shows its value.',
+        '<b>Special tiles</b>: <b>Wild</b> merges with any number. Two <b>Bombs</b> merging explode and clear the 8 surrounding cells (+100 for the blast, plus the value of each surrounding number tile, +20 per Ice, +50 per special tile). <b>Ice</b> never moves or merges — blast it to melt it (in Normal mode it also melts after 20 moves). Special tiles appear at low rates in Normal mode too.',
+        '<b>Stage mode</b>: 8 challenge stages with move limits — make a target tile in N moves, hit a score goal, and more. Clearing a stage earns up to 3 stars based on moves left. Stage scores don\'t count toward your Best or the Ranking, and revives aren\'t available in Stage mode.',
       ],
       tip: 'Tip: Keep your biggest number <b>fixed in a corner</b> and line up smaller numbers next to it in order — your board will hold together much longer.',
       keySwipe: 'Swipe', keyDpad: 'D-pad buttons',
-      footerNote: 'Played it? Tell me in an App Store review what you would like changed.'
+      footerNote: 'Play it and tell me what you\'d like changed.'
     }
   };
   var lang = (navigator.language && navigator.language.toLowerCase().indexOf('en') === 0) ? 'en' : 'ja';
@@ -1007,12 +1327,7 @@
     document.getElementById('subtitle').innerHTML = d.subtitle;
     document.getElementById('newGameLabel').textContent = d.newGame;
     document.getElementById('themeLabelText').textContent = d.themeLabel;
-    document.getElementById('themeCycleBtn').setAttribute('aria-label', d.themeAria);
-    document.querySelectorAll('[data-theme-name]').forEach(function(el){
-      var k = el.getAttribute('data-theme-name');
-      var key = 'theme' + k.charAt(0).toUpperCase() + k.slice(1);
-      if(d[key]) el.textContent = d[key];
-    });
+    updateThemeBtn();
     document.getElementById('soundLabel').textContent = soundOn ? d.soundOn : d.soundOff;
     document.getElementById('progressLabel').textContent = d.progressLabel;
     document.getElementById('progressCard').setAttribute('aria-label', d.progressAria);
@@ -1038,6 +1353,7 @@
     document.getElementById('storeCancelBtn').textContent = d.storeCancel;
     document.getElementById('storeCloseBtn').textContent = d.storeClose;
     document.getElementById('storeRestoreBtn').textContent = d.storeRestore;
+    document.getElementById('gcLeaderboardBtn').textContent = d.gcViewBtn;
     if(adsRemoved){
       document.getElementById('storeDoneTitle').textContent = storeFresh ? d.storeDoneTitle : d.storeOwnedTitle;
       document.getElementById('storeDoneDesc').textContent = storeFresh ? d.storeDoneDesc : d.storeOwnedDesc;
@@ -1061,7 +1377,32 @@
     rankingModal.setAttribute('aria-label', d.rankingBtn);
     document.getElementById('rankingCloseBtn').setAttribute('aria-label', d.closeLabel);
     document.getElementById('rankingNote').textContent = d.rankingNote;
-    document.getElementById('gcLeaderboardBtn').textContent = d.gcViewBtn;
+    document.getElementById('modeNormalBtn').textContent = lang === 'en' ? 'Normal Mode' : '通常モード';
+    document.getElementById('modeStageBtn').textContent = lang === 'en' ? 'Stage Mode' : 'ステージモード';
+    document.getElementById('stageSelectBtn').textContent = lang === 'en' ? 'Stages' : 'ステージ選択';
+    document.getElementById('stageBadge').textContent = lang === 'en' ? 'Stage Select' : 'ステージ選択';
+    document.getElementById('stageNote').textContent = lang === 'en'
+      ? 'Clear a stage to earn stars. More moves left means more stars (max 3). Stage scores don\'t count toward your Best or the Ranking, and revives aren\'t available in Stage mode.'
+      : '課題をクリアすると星が付きます。残り手数が多いほど星が増えます（最大3つ）。ステージモードのスコアはベストやランキングには記録されず、復活は使えません。';
+    document.getElementById('modeBar').setAttribute('aria-label', lang === 'en' ? 'Mode' : 'モード');
+    stageModal.setAttribute('aria-label', lang === 'en' ? 'Stage Select' : 'ステージ選択');
+    // 非表示の初期文字列も言語に合わせておく（画面に出る前に日本語が残らないように）
+    if(!overlay.classList.contains('show') && !overlayKind){
+      overlayTitle.textContent = d.gameOver;
+      overlayMainBtn.textContent = d.playAgain;
+    }
+    if(!adModal.classList.contains('show')){
+      adCountdown.textContent = d.adLeft(AD_SECONDS);
+      adStatus.textContent = d.adPlaying;
+      adStatus.classList.remove('done');
+      if(adMode !== 'interstitial') adReviveBtn.textContent = d.adReviveDefault;
+    }
+    if(!adsRemoved){
+      document.getElementById('storeDoneTitle').textContent = d.storeDoneTitle;
+      document.getElementById('storeDoneDesc').textContent = d.storeDoneDesc;
+    }
+    document.getElementById('stageCloseBtn').setAttribute('aria-label', d.closeLabel);
+    if(grid) updateStageBanner();
     renderRanking();
     document.getElementById('helpCloseBtn').setAttribute('aria-label', d.closeLabel);
     document.getElementById('soundBtn').setAttribute('aria-label', soundOn ? d.soundOn : d.soundOff);
@@ -1085,18 +1426,10 @@
       overlayTitle.textContent = d.gameOver;
       overlayText.innerHTML = d.overText(fmt(overFinal.max), fmt(overFinal.moves));
       overlayMainBtn.textContent = d.playAgain;
-      if(history.length && revives >= MAX_REVIVES){
+      if(history.length && revives < MAX_REVIVES){
+        refreshReviveUI();
+      } else if(history.length && revives >= MAX_REVIVES && reviveNote.style.display !== 'none'){
         reviveNote.textContent = d.reviveLimitNote;
-      } else if(history.length){
-        var steps = reviveSteps();
-        if(adsRemoved){
-          reviveBtnLabel.textContent = d.reviveFreeBtn(steps);
-          reviveNote.textContent = d.reviveNoteFree;
-        } else {
-          reviveBtnLabel.textContent = d.reviveBtn(steps);
-          adReviveBtn.textContent = d.reviveAdBtn(steps);
-          reviveNote.innerHTML = d.reviveNote(steps);
-        }
       }
     }
     if(grid) render();
@@ -1105,6 +1438,7 @@
     if(next === lang) { applyLang(); return; }
     lang = next;
     applyLang();
+    saveProgress();
   }
 
   /* ---------- sound ---------- */
@@ -1130,15 +1464,27 @@
   function emptyGrid(){ var g=[]; for(var r=0;r<SIZE;r++){ g.push([0,0,0,0]); } return g; }
   function clone(g){ return g.map(function(row){ return row.slice(); }); }
   function emptyCells(){ var list=[]; for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++) if(grid[r][c]===0) list.push([r,c]); return list; }
+  function iceCount(){ var n=0; for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++) if(grid[r][c]==='I') n++; return n; }
   function spawn(){
     var cells = emptyCells(); if(!cells.length) return;
     var pick = cells[Math.floor(Math.random()*cells.length)];
-    grid[pick[0]][pick[1]] = Math.random() < 0.9 ? 2 : 4;
+    var v = Math.random() < 0.9 ? 2 : 4;
+    if(gameMode === 'normal'){
+      // 通常モードの出現要素：ワイルド／爆弾／氷が低確率で混ざる
+      var roll = Math.random();
+      if(roll < 0.045) v = 'W';
+      else if(roll < 0.08) v = 'B';
+      else if(roll < 0.095 && moves >= 25 && iceCount() < 2){ v = 'I'; iceAge[pick[0] + ',' + pick[1]] = moves; }
+    } else if(currentStageIdx >= 0 && STAGES[currentStageIdx].allowSpecialSpawn){
+      var roll2 = Math.random();
+      if(roll2 < 0.05) v = 'W';
+      else if(roll2 < 0.09) v = 'B';
+    }
+    grid[pick[0]][pick[1]] = v;
     lastNew = pick[0] + ',' + pick[1];
   }
-  function maxTile(){ var m=0; for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++) if(grid[r][c]>m) m=grid[r][c]; return m; }
+  function maxTile(){ var m=0; for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++){ var v=grid[r][c]; if(typeof v==='number' && v>m) m=v; } return m; }
   function fmt(n){ return n.toLocaleString(lang === 'en' ? 'en-US' : 'ja-JP'); }
-  function fontClass(v){ var d = String(v).length; return d<=2 ? 'fs-2' : d===3 ? 'fs-3' : d===4 ? 'fs-4' : 'fs-5'; }
   function tileClass(v){ return v<=2048 ? 't'+v : 'tbig'; }
 
   /* ---------- progress track ---------- */
@@ -1147,11 +1493,11 @@
     var l = document.createElement('span'); l.id='segl-'+m; l.textContent = m; trackLabelsEl.appendChild(l);
   });
   var THEME_SEG_COLORS = {
-    classic: {128:'#ecc94b',256:'#e3b93e',512:'#5fb878',1024:'#2f9e6e',2048:'#0f766e'},
-    ocean:   {128:'#7fd1b9',256:'#4db894',512:'#2a9d8f',1024:'#1d7a6e',2048:'#0b3d5f'},
-    sakura:  {128:'#f6c177',256:'#eba94f',512:'#c86b98',1024:'#a44a7f',2048:'#7c2d4e'},
-    forest:  {128:'#e3c15c',256:'#d4a92e',512:'#5b8c5a',1024:'#386641',2048:'#1b4332'},
-    neon:    {128:'#f59e0b',256:'#f97316',512:'#22c55e',1024:'#14b8a6',2048:'#e879f9'}
+    classic: {2:'#e8d3a0',4:'#eabd63',8:'#f5a65b',16:'#ef843c',32:'#e8634a',64:'#d9482f',128:'#ecc94b',256:'#e3b93e',512:'#5fb878',1024:'#2f9e6e',2048:'#0f766e'},
+    ocean:   {2:'#9fd3ec',4:'#6fc2e3',8:'#3ea8d2',16:'#3ea8d2',32:'#2589bd',64:'#176f9e',128:'#7fd1b9',256:'#4db894',512:'#2a9d8f',1024:'#1d7a6e',2048:'#0b3d5f'},
+    sakura:  {2:'#f8cbd8',4:'#f9a8bc',8:'#f47a9d',16:'#f47a9d',32:'#e7547e',64:'#d63a66',128:'#f6c177',256:'#eba94f',512:'#c86b98',1024:'#a44a7f',2048:'#7c2d4e'},
+    forest:  {2:'#cfe0ab',4:'#a9c686',8:'#84b45c',16:'#84b45c',32:'#639e46',64:'#4a8434',128:'#e3c15c',256:'#d4a92e',512:'#5b8c5a',1024:'#386641',2048:'#1b4332'},
+    neon:    {2:'#2e4a73',4:'#1d6fb8',8:'#0891b2',16:'#2563eb',32:'#7c3aed',64:'#db2777',128:'#f59e0b',256:'#f97316',512:'#22c55e',1024:'#14b8a6',2048:'#e879f9'}
   };
   function segColors(){ return THEME_SEG_COLORS[theme] || THEME_SEG_COLORS.classic; }
   function renderProgress(){
@@ -1175,11 +1521,22 @@
         var v = grid[r][c];
         if(v){
           var t = document.createElement('div');
-          t.className = 'tile ' + tileClass(v) + ' ' + fontClass(v);
           if(lastNew === r+','+c) t.classList.add('new');
           if(lastMerged[r+','+c]) t.classList.add('merged');
-          var s = document.createElement('span'); s.textContent = v;
-          t.appendChild(s); cell.appendChild(t);
+          if(lastBoom[r+','+c]) t.classList.add('boom');
+          if(v === 'W' || v === 'B' || v === 'I'){
+            t.className += ' tile ' + (v === 'W' ? 'sp-wild' : v === 'B' ? 'sp-bomb' : 'sp-ice');
+            t.innerHTML = v === 'W' ? wildSVG() : v === 'B' ? bombSVG() : iceSVG();
+            var lab = document.createElement('span'); lab.className = 'sp-label';
+            lab.textContent = v === 'W' ? (lang === 'en' ? 'WILD' : 'ワイルド') : v === 'B' ? (lang === 'en' ? 'BOMB' : 'ボム') : (lang === 'en' ? 'ICE' : 'こおり');
+            t.appendChild(lab);
+          } else {
+            t.className += ' tile cat ' + tileClass(v);
+            t.innerHTML = catSVG(catIndex(v));
+            var val = document.createElement('span'); val.className = 'cat-val'; val.textContent = v;
+            t.appendChild(val);
+          }
+          cell.appendChild(t);
         }
         boardEl.appendChild(cell);
       }
@@ -1192,6 +1549,7 @@
     var m = maxTile();
     document.getElementById('statMax').textContent = m ? fmt(m) : '–';
     renderProgress();
+    updateStageBanner();
   }
 
   function showScoreAdd(n){
@@ -1203,94 +1561,139 @@
 
   /* ---------- timer ---------- */
   function fmtTime(sec){ var m = Math.floor(sec/60), s = sec%60; return m + ':' + (s<10?'0':'') + s; }
+  function tickTimer(){ document.getElementById('statTime').textContent = fmtTime(currentElapsed()); }
   function startTimer(){
-    stopTimer();
+    if(timerId){ clearInterval(timerId); timerId = null; }
     startedAt = Date.now();
-    timerId = setInterval(function(){
-      document.getElementById('statTime').textContent = fmtTime(elapsedBase + Math.floor((Date.now()-startedAt)/1000));
-    }, 500);
+    timerId = setInterval(tickTimer, 500);
+    tickTimer();
   }
-  function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+  // 一時停止：ここまでの経過時間を elapsedBase に畳んでから止める（再開時に続きから数える）
+  function pauseTimer(){
+    if(timerId){ clearInterval(timerId); timerId = null; }
+    if(startedAt){ elapsedBase = currentElapsed(); startedAt = null; }
+  }
+  function stopTimer(){ pauseTimer(); }
   function currentElapsed(){ return elapsedBase + (startedAt ? Math.floor((Date.now()-startedAt)/1000) : 0); }
+  // 達成／ゲームオーバー画面や各種モーダル、広告が出ている間はタイマーを止める
+  function timerShouldRun(){
+    if(!grid || over || overPending) return false;
+    if(overlay.classList.contains('show')) return false;
+    var mods = [adModal, storeModal, rankingModal, helpModal, stageModal];
+    for(var i = 0; i < mods.length; i++) if(mods[i].classList.contains('show')) return false;
+    return true;
+  }
+  function syncTimer(){
+    if(timerShouldRun()){ if(!timerId) startTimer(); }
+    else pauseTimer();
+  }
 
   /* ---------- move logic ---------- */
-  function slideRow(row){
-    var arr = row.filter(function(v){ return v!==0; });
-    var gained = 0, mergeCount = 0, mergedIdx = [];
-    for(var i=0;i<arr.length-1;i++){
-      if(arr[i] === arr[i+1]){
-        arr[i] *= 2; gained += arr[i]; mergeCount++;
-        mergedIdx.push(i);
-        arr.splice(i+1,1);
+  /* ---------- move engine（特殊タイル対応） ---------- */
+  function lineCoords(dir, i){
+    var coords = [];
+    for(var k=0;k<SIZE;k++){
+      if(dir==='left') coords.push([i,k]);
+      else if(dir==='right') coords.push([i,SIZE-1-k]);
+      else if(dir==='up') coords.push([k,i]);
+      else coords.push([SIZE-1-k,i]);
+    }
+    return coords;
+  }
+  // a の後ろに b がぶつかったときの合体結果（null=合体しない, 'BOOM'=爆発）
+  function mergeResult(a, b){
+    if(a==='B' && b==='B') return 'BOOM';
+    if(a==='W' && b==='W') return 8;
+    if(a==='W' && typeof b==='number') return b*2;
+    if(b==='W' && typeof a==='number') return a*2;
+    if(typeof a==='number' && typeof b==='number' && a===b) return a*2;
+    return null;
+  }
+  function computeMove(dir, src){
+    var out = src.map(function(row){ return row.slice(); });
+    var gained = 0, mergeCount = 0, mergedPos = {}, boomPos = [];
+    for(var i=0;i<SIZE;i++){
+      var coords = lineCoords(dir, i);
+      var vals = coords.map(function(p){ return src[p[0]][p[1]]; });
+      var segStart = 0;
+      for(var e=0;e<=SIZE;e++){
+        if(e<SIZE && vals[e]!=='I') continue; // 氷は区切り＆不動
+        var tiles = [];
+        for(var j=segStart;j<e;j++) if(vals[j]!==0) tiles.push(vals[j]);
+        var res = [];
+        for(var k2=0;k2<tiles.length;k2++){
+          var mr = (k2+1<tiles.length) ? mergeResult(tiles[k2], tiles[k2+1]) : null;
+          if(mr !== null){
+            res.push(mr);
+            var pos = coords[segStart + res.length - 1];
+            if(mr === 'BOOM'){ boomPos.push(pos); gained += 100; }
+            else { gained += mr; mergedPos[pos[0] + ',' + pos[1]] = true; }
+            mergeCount++; k2++;
+          } else {
+            res.push(tiles[k2]);
+          }
+        }
+        for(var w=segStart;w<e;w++){
+          out[coords[w][0]][coords[w][1]] = (w - segStart < res.length) ? res[w - segStart] : 0;
+        }
+        segStart = e + 1;
       }
     }
-    while(arr.length < SIZE) arr.push(0);
-    return { row: arr, gained: gained, mergeCount: mergeCount, mergedIdx: mergedIdx };
+    // 爆発：合体した爆弾の周囲8マスを消す（氷はとける）
+    var boomMap = {};
+    boomPos.forEach(function(p){
+      out[p[0]][p[1]] = 0;
+      boomMap[p[0] + ',' + p[1]] = true;
+      for(var dr=-1;dr<=1;dr++) for(var dc=-1;dc<=1;dc++){
+        if(!dr && !dc) continue;
+        var nr = p[0]+dr, nc = p[1]+dc;
+        if(nr<0||nr>=SIZE||nc<0||nc>=SIZE) continue;
+        var v = out[nr][nc];
+        if(v === 0 || v === 'BOOM') continue;
+        if(v === 'I') gained += 20;
+        else if(typeof v === 'number') gained += v;
+        else gained += 50;
+        out[nr][nc] = 0;
+        boomMap[nr + ',' + nc] = true;
+      }
+    });
+    var changed = false;
+    for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++) if(out[r][c] !== src[r][c]) changed = true;
+    return { grid: out, gained: gained, mergeCount: mergeCount, mergedPos: mergedPos, boomMap: boomMap, changed: changed };
   }
-  function rotate(g){ // transpose
-    var n = emptyGrid();
-    for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++) n[c][r] = g[r][c];
-    return n;
-  }
-  function flip(g){ return g.map(function(row){ return row.slice().reverse(); }); }
 
   function move(dir){
-    if(adModal.classList.contains('show') || storeModal.classList.contains('show') || helpModal.classList.contains('show') || rankingModal.classList.contains('show')) return;
+    if(adModal.classList.contains('show') || storeModal.classList.contains('show') || helpModal.classList.contains('show') || rankingModal.classList.contains('show') || stageModal.classList.contains('show')) return;
     if(over || overPending) return;
     if(overlay.classList.contains('show') && !keepPlaying) return;
-    var work = clone(grid);
-    // normalize everything to "move left"
-    if(dir === 'up'){ work = rotate(work); }
-    if(dir === 'down'){ work = flip(rotate(work)); }
-    if(dir === 'right'){ work = flip(work); }
+    var res = computeMove(dir, grid);
+    if(!res.changed) return;
+    var gained = res.gained, mergeCount = res.mergeCount;
 
-    var gained = 0, mergeCount = 0, mergedPos = {};
-    var out = work.map(function(row, r){
-      var res = slideRow(row);
-      gained += res.gained; mergeCount += res.mergeCount;
-      res.mergedIdx.forEach(function(ci){ mergedPos[r+','+ci] = true; });
-      return res.row;
-    });
-
-    // rotate back
-    if(dir === 'right'){ out = flip(out); }
-    if(dir === 'down'){ out = rotate(flip(out)); }
-    if(dir === 'up'){ out = rotate(out); }
-
-    // map merged positions back to board coordinates
-    var boardMerged = {};
-    Object.keys(mergedPos).forEach(function(k){
-      var parts = k.split(','), r = +parts[0], c = +parts[1], br, bc;
-      if(dir === 'left'){ br=r; bc=c; }
-      if(dir === 'right'){ br=r; bc=SIZE-1-c; }
-      if(dir === 'up'){ br=c; bc=r; }
-      if(dir === 'down'){ br=SIZE-1-c; bc=r; }
-      boardMerged[br+','+bc] = true;
-    });
-
-    var changed = false;
-    for(var r2=0;r2<SIZE;r2++) for(var c2=0;c2<SIZE;c2++) if(out[r2][c2] !== grid[r2][c2]) changed = true;
-    if(!changed) return;
-
-    history.push({ grid: clone(grid), score: score, moves: moves, merges: merges, elapsed: currentElapsed() });
+    history.push({ grid: clone(grid), score: score, moves: moves, merges: merges, elapsed: currentElapsed(), iceAge: Object.assign({}, iceAge) });
     if(history.length > 60) history.shift();
 
-    grid = out;
+    grid = res.grid;
     score += gained; moves++; merges += mergeCount;
-    if(score > best) best = score;
-    lastMerged = boardMerged;
+    lastBoom = res.boomMap;
+    if(Object.keys(res.boomMap).length) showToast(lang === 'en' ? 'Bomb blast! Cleared the area' : 'ボムが爆発！ 周囲を消した');
+    if(score > best && gameMode === 'normal'){ best = score; saveProgress(); }
+    lastMerged = res.mergedPos;
     lastNew = null;
     spawn();
 
     if(gained > 0){ showScoreAdd(gained); sndMerge(mergeCount); hapticImpact(mergeCount >= 2 ? 'medium' : 'light'); } else { sndMove(); }
 
     var m = maxTile();
+    if(gameMode === 'normal') ageIce();
     render();
-    saveState();
+    persistGame();
 
+    if(gameMode === 'stage'){ checkStageEnd(); return; }
     if(m >= 2048 && !wonOnce){
       wonOnce = true; keepPlaying = false; overlayKind = 'win';
       sndWin();
+      document.getElementById('overlayStars').classList.remove('show');
       overlayScore.textContent = 'SCORE ' + fmt(score);
       overlayTitle.textContent = t().winTitle;
       overlayText.innerHTML = t().winText;
@@ -1300,11 +1703,13 @@
       overlayReviveBtn.style.display = 'none';
       reviveNote.style.display = 'none';
       overlay.classList.add('show');
+      syncTimer(); // 達成画面の表示中はタイマーを止める
       return;
     }
     if(!canMove()){
       // 最後の盤面を少し見せてからゲームオーバー画面を出す
       overPending = true;
+      pauseTimer(); // 記録される経過時間はこの時点までにする
       var finalScore = score, finalMax = m, finalMoves = moves, finalTime = currentElapsed();
       render();
       overTimerId = setTimeout(function(){
@@ -1313,28 +1718,23 @@
         over = true; stopTimer(); sndOver();
         recordRanking(finalScore, finalMax, finalMoves, finalTime);
         submitGameCenterScore(finalScore);
+        clearGameSave(); // 終わったゲームは復帰対象から外す
         overlayKind = 'over';
         overFinal = { score: finalScore, max: finalMax, moves: finalMoves };
+        document.getElementById('overlayStars').classList.remove('show');
         overlayScore.textContent = t().overScore(fmt(finalScore), fmt(finalMax));
         overlayTitle.textContent = t().gameOver;
         overlayText.innerHTML = t().overText(fmt(finalMax), fmt(finalMoves));
         overlayMainBtn.textContent = t().playAgain;
         overlaySubBtn.style.display = 'none';
-        if(history.length && revives >= MAX_REVIVES){
+        if(history.length && revives < MAX_REVIVES){
+          refreshReviveUI();
+          overlayReviveBtn.style.display = '';
+          reviveNote.style.display = '';
+        } else if(history.length && revives >= MAX_REVIVES){
+          // 上限に達したときは、ボタンが消える理由を注記で伝える
           overlayReviveBtn.style.display = 'none';
           reviveNote.textContent = t().reviveLimitNote;
-          reviveNote.style.display = '';
-        } else if(history.length){
-          var steps = Math.min(REVIVE_BACK, history.length);
-          if(adsRemoved){
-            reviveBtnLabel.textContent = t().reviveFreeBtn(steps);
-            reviveNote.textContent = t().reviveNoteFree;
-          } else {
-            reviveBtnLabel.textContent = t().reviveBtn(steps);
-            adReviveBtn.textContent = t().reviveAdBtn(steps);
-            reviveNote.innerHTML = t().reviveNote(steps);
-          }
-          overlayReviveBtn.style.display = '';
           reviveNote.style.display = '';
         } else {
           overlayReviveBtn.style.display = 'none';
@@ -1347,27 +1747,49 @@
   }
 
   function canMove(){
-    if(emptyCells().length) return true;
-    for(var r=0;r<SIZE;r++) for(var c=0;c<SIZE;c++){
-      if(c+1<SIZE && grid[r][c]===grid[r][c+1]) return true;
-      if(r+1<SIZE && grid[r][c]===grid[r+1][c]) return true;
-    }
+    var dirs = ['left','right','up','down'];
+    for(var i=0;i<dirs.length;i++) if(computeMove(dirs[i], grid).changed) return true;
     return false;
+  }
+  // 通常モードの氷は20手でとける（ステージモードの氷は爆発でしかとけない）
+  function ageIce(){
+    var melted = false;
+    Object.keys(iceAge).forEach(function(k){
+      var parts = k.split(','), r = +parts[0], c = +parts[1];
+      if(grid[r][c] !== 'I'){ delete iceAge[k]; return; }
+      if(moves - iceAge[k] >= 20){ grid[r][c] = 0; delete iceAge[k]; melted = true; }
+    });
+    if(melted) showToast(lang === 'en' ? 'The ice melted!' : 'こおりがとけた！');
   }
 
   /* ---------- rewarded ad + revive ---------- */
   function reviveSteps(){ return Math.min(REVIVE_BACK, history.length); }
+  // 復活ボタンと注記の文言を、購入状態と残り復活回数に合わせて更新する
+  function refreshReviveUI(){
+    var steps = reviveSteps();
+    var left = MAX_REVIVES - revives;
+    if(adsRemoved){
+      reviveBtnLabel.textContent = t().reviveFreeBtn(steps);
+      reviveNote.textContent = t().reviveNoteFree(left);
+    } else {
+      reviveBtnLabel.textContent = t().reviveBtn(steps);
+      adReviveBtn.textContent = t().reviveAdBtn(steps);
+      reviveNote.innerHTML = t().reviveNote(steps, left);
+    }
+  }
   function stopAd(){
     if(adTimerId){ clearInterval(adTimerId); adTimerId = null; }
     adModal.classList.remove('show');
+    syncTimer();
   }
-  function showReviveToast(steps){
-    reviveToast.textContent = t().reviveToast(steps);
+  function showToast(msg){
+    reviveToast.textContent = msg;
     reviveToast.classList.add('show');
     if(reviveToastTimerId) clearTimeout(reviveToastTimerId);
     reviveToastTimerId = setTimeout(function(){ reviveToast.classList.remove('show'); }, 2200);
   }
-  /* ---------- AdMob（アプリ版のみ・ブラウザではサンプル広告） ---------- */
+  function showReviveToast(steps){ showToast(t().reviveToast(steps)); }
+  /* ---------- AdMob（アプリ版：実広告／ネイティブでない環境ではサンプル広告） ---------- */
   var REWARD_AD_ID = 'ca-app-pub-9487701155695176/6422088368';
   var INTERSTITIAL_AD_ID = 'ca-app-pub-9487701155695176/6291719715';
   var admobInitStarted = false;
@@ -1386,6 +1808,7 @@
   }
   function playNativeReward(AdMob){
     overlay.classList.remove('show');
+    syncTimer();
     var rewarded = false, failed = false, done = false, handles = [];
     function cleanup(){ handles.forEach(function(h){ if(h && h.remove) h.remove(); }); }
     function finish(){
@@ -1394,12 +1817,10 @@
       else if(failed){
         // 広告が読み込めなかった場合は復活させず、失敗したことを知らせる
         overlay.classList.add('show');
-        reviveToast.textContent = t().adLoadFailed;
-        reviveToast.classList.add('show');
-        if(reviveToastTimerId) clearTimeout(reviveToastTimerId);
-        reviveToastTimerId = setTimeout(function(){ reviveToast.classList.remove('show'); }, 2200);
+        syncTimer();
+        showToast(t().adLoadFailed);
       }
-      else { overlay.classList.add('show'); }
+      else { overlay.classList.add('show'); syncTimer(); }
     }
     AdMob.addListener('onRewardedVideoAdReward', function(){ rewarded = true; }).then(function(h){ handles.push(h); });
     AdMob.addListener('onRewardedVideoAdDismissed', finish).then(function(h){ handles.push(h); });
@@ -1433,6 +1854,7 @@
     adCountdown.textContent = t().adLeft(AD_SECONDS);
     adProgressBar.style.width = '0%';
     adModal.classList.add('show');
+    syncTimer(); // 広告の表示中はタイマーを止める
     adStartedAt = Date.now();
     if(adTimerId) clearInterval(adTimerId);
     adTimerId = setInterval(function(){
@@ -1494,22 +1916,24 @@
     if(over) overlay.classList.add('show');
   }
   function doRevive(){
-    if(revives >= MAX_REVIVES) { stopAd(); return; }
     var steps = reviveSteps();
     if(!steps) { stopAd(); return; }
+    unrecordRanking();
     var targetIndex = history.length - steps;
     var target = history[targetIndex];
     history = history.slice(0, targetIndex);
     grid = clone(target.grid);
+    if(target.iceAge) iceAge = Object.assign({}, target.iceAge);
     score = target.score; moves = target.moves; merges = target.merges;
     elapsedBase = target.elapsed;
     revives++;
     over = false; keepPlaying = true; overPending = false; overlayKind = null; overFinal = null;
+    // 2048到達より前の状態に巻き戻ったら、到達画面をもう一度出せるようにする
+    if(maxTile() < 2048) wonOnce = false;
     lastNew = null; lastMerged = {};
     stopAd();
     overlay.classList.remove('show');
-    render(); startTimer();
-    saveState();
+    render(); startTimer(); persistGame();
     showReviveToast(steps);
     sndWin();
   }
@@ -1536,6 +1960,7 @@
       storeBuyBtn.textContent = t().storeBuy(t().storePrice);
     }
     storeModal.classList.add('show');
+    syncTimer();
   }
   function closeStore(){
     if(storeTimerId){ clearTimeout(storeTimerId); storeTimerId = null; }
@@ -1544,31 +1969,7 @@
       storeBuyBtn.textContent = t().storeBuy(t().storePrice);
     }
     storeModal.classList.remove('show');
-  }
-  function resetBuyBtn(){
-    if(adsRemoved) return;
-    storeBuyBtn.disabled = false;
-    storeBuyBtn.textContent = t().storeBuy(t().storePrice);
-  }
-  function grantRemoveAds(){
-    adsRemoved = true; saveRemoveAds();
-    updateStoreBtn();
-  }
-  function completePurchase(){
-    storeFresh = true;
-    grantRemoveAds();
-    // ゲームオーバー画面が出ている場合、復活ボタンの文言も広告なし用に切り替える
-    if(overlayKind === 'over' && history.length){
-      var steps = reviveSteps();
-      reviveBtnLabel.textContent = t().reviveFreeBtn(steps);
-      reviveNote.textContent = t().reviveNoteFree;
-    }
-    document.getElementById('storeMain').style.display = 'none';
-    document.getElementById('storeDone').style.display = '';
-    document.getElementById('storeDoneTitle').textContent = t().storeDoneTitle;
-    document.getElementById('storeDoneDesc').textContent = t().storeDoneDesc;
-    beep(660, .12, 'sine', .06);
-    setTimeout(function(){ beep(880, .16, 'sine', .06); }, 110);
+    syncTimer();
   }
   function buyStore(){
     if(adsRemoved || storeBuyBtn.disabled) return;
@@ -1584,24 +1985,62 @@
       } catch(e){ resetBuyBtn(); }
       return;
     }
-    // ブラウザ確認用: 疑似購入
+    // ネイティブでない環境での確認用: 疑似購入
     storeTimerId = setTimeout(function(){
       storeTimerId = null;
-      completePurchase();
+      adsRemoved = true; storeFresh = true; saveRemoveAds();
+      updateStoreBtn();
+      // ゲームオーバー画面が出ている場合、復活ボタンの文言も広告なし用に切り替える
+      if(overlayKind === 'over' && history.length && revives < MAX_REVIVES){
+        refreshReviveUI();
+      }
+      saveProgress();
+      document.getElementById('storeMain').style.display = 'none';
+      document.getElementById('storeDone').style.display = '';
+      document.getElementById('storeDoneTitle').textContent = t().storeDoneTitle;
+      document.getElementById('storeDoneDesc').textContent = t().storeDoneDesc;
+      beep(660, .12, 'sine', .06);
+      setTimeout(function(){ beep(880, .16, 'sine', .06); }, 110);
     }, 1200);
+  }
+
+  /* ---------- store: 本番IAP（cordova-plugin-purchase / StoreKit） ---------- */
+  var IAP_PRODUCT_ID = 'com.yukiya.numberpuzzle.removeads';
+  var REMOVE_ADS_KEY = 'suuji-puzzle-removeads-v1'; // 旧アプリ版で使っていた購入状態の保存キー（互換用）
+  var iapStore = null, iapProduct = null;
+  function saveRemoveAds(){ try { window.localStorage.setItem(REMOVE_ADS_KEY, adsRemoved ? '1' : '0'); } catch(e){} }
+  function isNativeApp(){
+    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+  }
+  function resetBuyBtn(){
+    if(adsRemoved) return;
+    storeBuyBtn.disabled = false;
+    storeBuyBtn.textContent = t().storeBuy(t().storePrice);
+  }
+  function grantRemoveAds(){
+    adsRemoved = true; saveRemoveAds();
+    updateStoreBtn();
+    saveProgress();
+  }
+  function completePurchase(){
+    storeFresh = true;
+    grantRemoveAds();
+    // ゲームオーバー画面が出ている場合、復活ボタンの文言も広告なし用に切り替える
+    if(overlayKind === 'over' && history.length && revives < MAX_REVIVES){
+      refreshReviveUI();
+    }
+    document.getElementById('storeMain').style.display = 'none';
+    document.getElementById('storeDone').style.display = '';
+    document.getElementById('storeDoneTitle').textContent = t().storeDoneTitle;
+    document.getElementById('storeDoneDesc').textContent = t().storeDoneDesc;
+    beep(660, .12, 'sine', .06);
+    setTimeout(function(){ beep(880, .16, 'sine', .06); }, 110);
   }
   function restoreStore(){
     if(adsRemoved) return;
     if(isNativeApp() && iapStore){
       try { iapStore.restorePurchases(); } catch(e){}
     }
-  }
-
-  /* ---------- store: 本番IAP（cordova-plugin-purchase / StoreKit） ---------- */
-  var IAP_PRODUCT_ID = 'com.yukiya.numberpuzzle.removeads';
-  var iapStore = null, iapProduct = null;
-  function isNativeApp(){
-    return !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
   }
   function initIAP(){
     if(!isNativeApp() || !window.CdvPurchase) return;
@@ -1682,7 +2121,16 @@
     ranking.sort(function(a, b){ return b.score - a.score || b.max - a.max || a.moves - b.moves; });
     if(ranking.length > 20) ranking = ranking.slice(0, 20);
     lastRankId = entry.id;
-    saveState();
+    recordedEntryId = entry.id;
+    saveProgress();
+  }
+  // 復活で同じプレイが続くときは、先に記録した分を取り消して最終結果だけを残す
+  function unrecordRanking(){
+    if(!recordedEntryId) return;
+    ranking = ranking.filter(function(e){ return e.id !== recordedEntryId; });
+    if(lastRankId === recordedEntryId) lastRankId = 0;
+    recordedEntryId = 0;
+    saveProgress();
   }
   function renderRanking(){
     var d = t();
@@ -1692,7 +2140,7 @@
     empty.innerHTML = d.rankingEmpty;
     empty.style.display = ranking.length ? 'none' : '';
     list.innerHTML = '';
-    ranking.slice(0, 10).forEach(function(e, i){
+    ranking.forEach(function(e, i){
       var li = document.createElement('li');
       li.className = 'rank-row rank-pos-' + (i + 1) + (e.id === lastRankId ? ' latest' : '');
       var num = document.createElement('div'); num.className = 'rank-num'; num.textContent = i + 1;
@@ -1700,7 +2148,7 @@
       var sc = document.createElement('div'); sc.className = 'rank-score'; sc.textContent = fmt(e.score);
       var meta = document.createElement('div'); meta.className = 'rank-meta';
       var hh = e.at.getHours(), mm = e.at.getMinutes();
-      var at = hh + ':' + (mm < 10 ? '0' : '') + mm;
+      var at = (e.at.getMonth() + 1) + '/' + e.at.getDate() + ' ' + hh + ':' + (mm < 10 ? '0' : '') + mm;
       meta.textContent = d.rankingMeta(fmt(e.max), fmt(e.moves), fmtTime(e.time), at);
       main.appendChild(sc); main.appendChild(meta);
       li.appendChild(num); li.appendChild(main);
@@ -1711,8 +2159,127 @@
       list.appendChild(li);
     });
   }
-  function openRanking(){ renderRanking(); rankingModal.classList.add('show'); }
-  function closeRanking(){ rankingModal.classList.remove('show'); }
+  function openRanking(){ renderRanking(); rankingModal.classList.add('show'); syncTimer(); }
+  function closeRanking(){ rankingModal.classList.remove('show'); syncTimer(); }
+
+  /* ---------- stage mode ---------- */
+  function updateStageBanner(){
+    var b = document.getElementById('stageBanner');
+    if(gameMode !== 'stage' || currentStageIdx < 0 || !grid){ b.classList.remove('show'); return; }
+    var s = STAGES[currentStageIdx];
+    b.classList.add('show');
+    document.getElementById('sbName').textContent = (lang === 'en' ? 'Stage ' : 'ステージ') + s.id + (lang === 'en' ? ': ' : '：') + stageName(s);
+    var prog = s.goalType === 'tile'
+      ? ((lang === 'en' ? 'Max tile ' : '最大タイル ') + (maxTile() || 0) + ' / ' + s.goal)
+      : ('SCORE ' + score + ' / ' + s.goal);
+    document.getElementById('sbGoal').textContent = stageGoalText(s) + (lang === 'en' ? ' (' + prog + ')' : '（' + prog + '）');
+    document.getElementById('sbLeft').textContent = (lang === 'en' ? 'Moves left: ' : '残り ') + Math.max(s.limit - moves, 0) + (lang === 'en' ? '' : '手');
+  }
+  function updateModeUI(){
+    document.getElementById('modeNormalBtn').setAttribute('aria-pressed', String(gameMode === 'normal'));
+    document.getElementById('modeStageBtn').setAttribute('aria-pressed', String(gameMode === 'stage'));
+    document.getElementById('stageSelectBtn').style.display = gameMode === 'stage' ? '' : 'none';
+    updateStageBanner();
+  }
+  function starsHTML(n){
+    var h = '';
+    for(var i = 1; i <= 3; i++) h += i <= n ? '★' : '<span class="off">★</span>';
+    return h;
+  }
+  function renderStageGrid(){
+    var wrap = document.getElementById('stageGrid');
+    wrap.innerHTML = '';
+    STAGES.forEach(function(s, idx){
+      var btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'stage-card';
+      var num = document.createElement('span'); num.className = 'sc-num'; num.textContent = s.id;
+      var main = document.createElement('span'); main.className = 'sc-main';
+      var nm = document.createElement('div'); nm.className = 'sc-name'; nm.textContent = stageName(s);
+      var gl = document.createElement('div'); gl.className = 'sc-goal';
+      gl.textContent = stageGoalText(s) + ' — ' + (lang === 'en' ? s.descEn : s.descJa);
+      main.appendChild(nm); main.appendChild(gl);
+      var st = document.createElement('span'); st.className = 'sc-stars'; st.innerHTML = starsHTML(stageStars[s.id] || 0);
+      btn.appendChild(num); btn.appendChild(main); btn.appendChild(st);
+      btn.addEventListener('click', function(){ startStage(idx); });
+      wrap.appendChild(btn);
+    });
+  }
+  function openStageSelect(){ renderStageGrid(); stageModal.classList.add('show'); syncTimer(); }
+  function closeStageSelect(){ stageModal.classList.remove('show'); syncTimer(); }
+  function startStage(idx){
+    var s = STAGES[idx]; if(!s) return;
+    if(overTimerId){ clearTimeout(overTimerId); overTimerId = null; }
+    stopAd();
+    if(reviveToastTimerId){ clearTimeout(reviveToastTimerId); reviveToastTimerId = null; }
+    reviveToast.classList.remove('show');
+    gameMode = 'stage'; currentStageIdx = idx; stageCleared = false;
+    grid = s.board.map(function(row){ return row.slice(); });
+    score = 0; moves = 0; merges = 0; revives = 0; history = [];
+    wonOnce = false; over = false; keepPlaying = false; overPending = false;
+    overlayKind = null; overFinal = null; recordedEntryId = 0; iceAge = {}; lastBoom = {};
+    lastNew = null; lastMerged = {}; elapsedBase = 0;
+    overlay.classList.remove('show');
+    overlayReviveBtn.style.display = 'none';
+    reviveNote.style.display = 'none';
+    document.getElementById('overlayStars').classList.remove('show');
+    document.getElementById('statTime').textContent = '0:00';
+    closeStageSelect();
+    updateModeUI();
+    render(); startTimer(); persistGame();
+  }
+  function showStageOverlay(kind, stars){
+    var s = STAGES[currentStageIdx];
+    var starsEl = document.getElementById('overlayStars');
+    overlayScore.textContent = 'SCORE ' + fmt(score);
+    overlayReviveBtn.style.display = 'none';
+    reviveNote.style.display = 'none';
+    if(kind === 'clear'){
+      starsEl.innerHTML = starsHTML(stars);
+      starsEl.classList.add('show');
+      overlayTitle.textContent = lang === 'en' ? 'Stage Clear!' : 'ステージクリア！';
+      overlayText.innerHTML = lang === 'en'
+        ? 'Goal reached with ' + (s.limit - moves) + ' moves left.'
+        : '目標達成！ 残り ' + (s.limit - moves) + '手でクリアしました。';
+      overlayMainBtn.textContent = currentStageIdx + 1 < STAGES.length
+        ? (lang === 'en' ? 'Next stage' : '次のステージ')
+        : (lang === 'en' ? 'Stage select' : 'ステージ選択');
+      overlaySubBtn.textContent = lang === 'en' ? 'Stage select' : 'ステージ選択';
+      overlaySubBtn.style.display = currentStageIdx + 1 < STAGES.length ? '' : 'none';
+    } else {
+      starsEl.classList.remove('show'); starsEl.innerHTML = '';
+      overlayTitle.textContent = lang === 'en' ? 'Stage Failed' : 'クリアならず…';
+      overlayText.innerHTML = lang === 'en'
+        ? 'The goal was not reached. Try a different order of moves.'
+        : '目標に届きませんでした。動かす順番を変えて挑戦してみましょう。';
+      overlayMainBtn.textContent = lang === 'en' ? 'Try again' : 'もう一度挑戦';
+      overlaySubBtn.textContent = lang === 'en' ? 'Stage select' : 'ステージ選択';
+      overlaySubBtn.style.display = '';
+    }
+    overlay.classList.add('show');
+  }
+  function checkStageEnd(){
+    var s = STAGES[currentStageIdx]; if(!s || stageCleared) return;
+    var cleared = s.goalType === 'tile' ? maxTile() >= s.goal : score >= s.goal;
+    if(!cleared && moves < s.limit && canMove()) return;
+    over = true; stopTimer(); clearGameSave();
+    var idx = currentStageIdx;
+    setTimeout(function(){
+      if(gameMode !== 'stage' || currentStageIdx !== idx || overlayKind === 'stageClear' || overlayKind === 'stageFail') return;
+      if(cleared){
+        stageCleared = true; sndWin();
+        var left = s.limit - moves;
+        var stars = left >= Math.ceil(s.limit / 2) ? 3 : left >= Math.ceil(s.limit / 4) ? 2 : 1;
+        if(!stageStars[s.id] || stageStars[s.id] < stars){ stageStars[s.id] = stars; saveProgress(); }
+        overlayKind = 'stageClear';
+        showStageOverlay('clear', stars);
+      } else {
+        sndOver();
+        overlayKind = 'stageFail';
+        showStageOverlay('fail', 0);
+      }
+      render();
+    }, 500);
+  }
 
   /* ---------- game control ---------- */
   function newGame(){
@@ -1722,22 +2289,43 @@
     reviveToast.classList.remove('show');
     grid = emptyGrid(); score = 0; moves = 0; merges = 0; revives = 0;
     history = []; wonOnce = false; over = false; keepPlaying = false; overPending = false;
-    overlayKind = null; overFinal = null;
+    overlayKind = null; overFinal = null; recordedEntryId = 0;
+    gameMode = 'normal'; currentStageIdx = -1; stageCleared = false;
+    iceAge = {}; lastBoom = {};
+    updateModeUI();
     lastNew = null; lastMerged = {}; elapsedBase = 0;
     overlayReviveBtn.style.display = 'none';
     reviveNote.style.display = 'none';
     overlay.classList.remove('show');
     spawn(); spawn();
     document.getElementById('statTime').textContent = '0:00';
-    render(); startTimer();
-    saveState();
+    render(); startTimer(); persistGame();
   }
   document.getElementById('newGameBtn').addEventListener('click', requestNewGame);
-  overlayMainBtn.addEventListener('click', requestNewGame);
+  overlayMainBtn.addEventListener('click', function(){
+    if(overlayKind === 'stageClear'){
+      overlayKind = null;
+      if(currentStageIdx + 1 < STAGES.length) startStage(currentStageIdx + 1);
+      else { overlay.classList.remove('show'); openStageSelect(); }
+      return;
+    }
+    if(overlayKind === 'stageFail'){
+      overlayKind = null;
+      startStage(currentStageIdx);
+      return;
+    }
+    requestNewGame();
+  });
   overlaySubBtn.addEventListener('click', function(){
+    if(overlayKind === 'stageClear' || overlayKind === 'stageFail'){
+      overlayKind = null; over = false;
+      overlay.classList.remove('show');
+      openStageSelect();
+      return;
+    }
     keepPlaying = true; overlayKind = null;
     overlay.classList.remove('show');
-    if(!timerId) startTimer();
+    syncTimer();
   });
   overlayReviveBtn.addEventListener('click', function(){
     if(adsRemoved){ doRevive(); } else { openAd(); }
@@ -1747,6 +2335,7 @@
   document.getElementById('storeCloseBtn').addEventListener('click', closeStore);
   storeBuyBtn.addEventListener('click', buyStore);
   document.getElementById('storeRestoreBtn').addEventListener('click', restoreStore);
+  document.getElementById('gcLeaderboardBtn').addEventListener('click', showGameCenter);
   adCancelBtn.addEventListener('click', cancelAd);
   adReviveBtn.addEventListener('click', function(){
     if(adReviveBtn.disabled) return;
@@ -1755,57 +2344,74 @@
   });
 
   var soundBtn = document.getElementById('soundBtn');
-  soundBtn.addEventListener('click', function(){
-    soundOn = !soundOn;
+  function syncSoundBtn(){
     soundBtn.setAttribute('aria-pressed', String(soundOn));
     document.getElementById('soundOnIcon').style.display = soundOn ? '' : 'none';
     document.getElementById('soundOffIcon').style.display = soundOn ? 'none' : '';
     document.getElementById('soundLabel').textContent = soundOn ? t().soundOn : t().soundOff;
     soundBtn.setAttribute('aria-label', soundOn ? t().soundOn : t().soundOff);
+  }
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    syncSoundBtn();
+    saveProgress();
     if(soundOn) sndMove();
   });
 
-  /* ---------- theme switch（タップで順番に切り替え） ---------- */
+  /* ---------- theme switch: 1ボタンでタップするたびに次のテーマへ循環 ---------- */
   var THEME_ORDER = ['classic', 'ocean', 'sakura', 'forest', 'neon'];
   var THEME_SWATCHES = {
     classic: ['#f6ead2', '#f5a65b', '#e8634a', '#0f766e'],
-    ocean: ['#e2f1f7', '#6fc2e3', '#2589bd', '#0b3d5f'],
-    sakura: ['#fdeef1', '#f9a8bc', '#e7547e', '#7c2d4e'],
-    forest: ['#e9efdb', '#a9c686', '#639e46', '#1b4332'],
-    neon: ['#0891b2', '#7c3aed', '#db2777', '#e879f9']
+    ocean:   ['#e2f1f7', '#6fc2e3', '#2589bd', '#0b3d5f'],
+    sakura:  ['#fdeef1', '#f9a8bc', '#e7547e', '#7c2d4e'],
+    forest:  ['#e9efdb', '#a9c686', '#639e46', '#1b4332'],
+    neon:    ['#0891b2', '#7c3aed', '#db2777', '#e879f9']
   };
+  function themeName(key){
+    var k = 'theme' + key.charAt(0).toUpperCase() + key.slice(1);
+    return t()[k] || key;
+  }
+  function updateThemeBtn(){
+    var btn = document.getElementById('themeCycleBtn');
+    if(!btn) return;
+    document.getElementById('themeCycleName').textContent = themeName(theme);
+    var sw = THEME_SWATCHES[theme] || THEME_SWATCHES.classic;
+    var dots = document.getElementById('themeCycleSwatches').children;
+    for(var i = 0; i < dots.length; i++){ if(sw[i]) dots[i].style.background = sw[i]; }
+    btn.setAttribute('aria-label', t().themeLabel + (lang === 'en' ? ': ' : '：') + themeName(theme));
+  }
   function setTheme(next){
     if(!THEME_SEG_COLORS[next]) next = 'classic';
     theme = next;
     document.documentElement.setAttribute('data-theme', next);
     // Neon is a dark skin: tell the browser so form controls / scrollbars match
     document.documentElement.style.colorScheme = next === 'neon' ? 'dark' : '';
-    var nameEl = document.getElementById('themeCycleName');
-    if(nameEl){
-      nameEl.setAttribute('data-theme-name', next);
-      var key = 'theme' + next.charAt(0).toUpperCase() + next.slice(1);
-      if(t()[key]) nameEl.textContent = t()[key];
-    }
-    var sw = document.getElementById('themeCycleSwatches');
-    if(sw && THEME_SWATCHES[next]){
-      var dots = sw.querySelectorAll('i');
-      THEME_SWATCHES[next].forEach(function(color, i){ if(dots[i]) dots[i].style.background = color; });
-    }
+    updateThemeBtn();
     if(grid) renderProgress();
   }
   document.getElementById('themeCycleBtn').addEventListener('click', function(){
     var idx = THEME_ORDER.indexOf(theme);
     setTheme(THEME_ORDER[(idx + 1) % THEME_ORDER.length]);
+    saveProgress();
     sndMove();
   });
+
+  /* ---------- mode / stage-select wiring ---------- */
+  document.getElementById('modeNormalBtn').addEventListener('click', function(){
+    if(gameMode !== 'normal') newGame();
+  });
+  document.getElementById('modeStageBtn').addEventListener('click', openStageSelect);
+  document.getElementById('stageSelectBtn').addEventListener('click', openStageSelect);
+  document.getElementById('stageCloseBtn').addEventListener('click', closeStageSelect);
+  stageModal.addEventListener('click', function(e){ if(e.target === stageModal) closeStageSelect(); });
 
   /* ---------- language switch ---------- */
   document.getElementById('langJaBtn').addEventListener('click', function(){ setLang('ja'); });
   document.getElementById('langEnBtn').addEventListener('click', function(){ setLang('en'); });
 
   /* ---------- help modal (あそびかた) ---------- */
-  function openHelp(){ helpModal.classList.add('show'); }
-  function closeHelp(){ helpModal.classList.remove('show'); }
+  function openHelp(){ helpModal.classList.add('show'); syncTimer(); }
+  function closeHelp(){ helpModal.classList.remove('show'); syncTimer(); }
   document.getElementById('helpBtn').addEventListener('click', openHelp);
   document.getElementById('helpCloseBtn').addEventListener('click', closeHelp);
   helpModal.addEventListener('click', function(e){ if(e.target === helpModal) closeHelp(); });
@@ -1813,8 +2419,14 @@
   /* ---------- ranking modal ---------- */
   document.getElementById('rankingBtn').addEventListener('click', openRanking);
   document.getElementById('rankingCloseBtn').addEventListener('click', closeRanking);
-  document.getElementById('gcLeaderboardBtn').addEventListener('click', showGameCenter);
   rankingModal.addEventListener('click', function(e){ if(e.target === rankingModal) closeRanking(); });
+
+  /* ---------- タブが隠れたらタイマーを止め、盤面も保存する ---------- */
+  document.addEventListener('visibilitychange', function(){
+    if(document.hidden){ pauseTimer(); persistGame(); }
+    else syncTimer();
+  });
+  window.addEventListener('pagehide', function(){ persistGame(); });
 
   /* ---------- input: keyboard ---------- */
   var KEYMAP = { ArrowLeft:'left', ArrowRight:'right', ArrowUp:'up', ArrowDown:'down',
@@ -1822,6 +2434,7 @@
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       if(helpModal.classList.contains('show')) closeHelp();
+      else if(stageModal.classList.contains('show')) closeStageSelect();
       else if(rankingModal.classList.contains('show')) closeRanking();
       else if(storeModal.classList.contains('show')) closeStore();
       return;
@@ -1857,35 +2470,12 @@
     move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
   });
 
+  loadProgress();
+  setTheme(theme);
+  syncSoundBtn();
+  updateStoreBtn();
   applyLang();
-  var savedState = loadState();
-  if(savedState){
-    best = savedState.best || 0;
-    ranking = Array.isArray(savedState.ranking) ? savedState.ranking : [];
-    rankSeq = savedState.rankSeq || 0;
-    lastRankId = savedState.lastRankId || 0;
-  }
-  var savedGame = savedState && savedState.game;
-  if(savedGame && Array.isArray(savedGame.grid)){
-    grid = clone(savedGame.grid);
-    score = savedGame.score || 0; moves = savedGame.moves || 0;
-    merges = savedGame.merges || 0; revives = savedGame.revives || 0;
-    history = Array.isArray(savedGame.history) ? savedGame.history : [];
-    wonOnce = !!savedGame.wonOnce; keepPlaying = !!savedGame.keepPlaying;
-    over = false; overPending = false; overlayKind = null; overFinal = null;
-    lastNew = null; lastMerged = {};
-    elapsedBase = savedGame.elapsed || 0;
-    if(canMove()){
-      document.getElementById('statTime').textContent = fmtTime(elapsedBase);
-      render(); startTimer();
-    } else {
-      newGame();
-    }
-  } else {
-    newGame();
-  }
-  document.addEventListener('visibilitychange', function(){ if(document.hidden) saveState(); });
-  window.addEventListener('pagehide', saveState);
+  if(!restoreGame()) newGame();
 })();
 </script>
 </body>

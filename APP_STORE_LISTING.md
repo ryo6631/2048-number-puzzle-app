@@ -28,28 +28,30 @@
 - **アプリ名（30文字まで）：** 2048 数字パズル
 - **サブタイトル（30文字まで）：** 同じ数字をくっつけて2048へ
 - **カテゴリ：** ゲーム ＞ パズル
-- **価格：** 無料（広告あり、課金あり：広告非表示 ¥480）
+- **価格：** 無料（広告あり、課金あり：広告非表示 ¥500）
 - **対応言語：** 日本語・英語（ゲーム内で切り替え可）
 - **キーワード（100文字まで）：** 2048,数字パズル,パズル,脳トレ,スライドパズル,暇つぶし,無料ゲーム
 - **説明文：**
 > 同じ数字のタイルをくっつけて、どんどん大きくしていくシンプルな数字パズルです。2048を作るのが目標。
 >
 >
-> ・スワイプ（PCは矢印キー）でタイルを動かす
+> ・スワイプでタイルを動かす
 > ・同じ数字がぶつかると合体して2倍に
 > ・2048を作ればクリア。どこまで伸ばせるか挑戦しよう
 >
 >
-> ・日本語／英語の切り替え対応
-> ・スコアとベストスコア表示、効果音オン／オフ
+> ・テーマは5種類（クラシック／オーシャン／さくら／フォレスト／ネオン）
+> ・Game Centerのランキングで全国のプレイヤーとスコア勝負
 > ・ゲームオーバーになっても、広告を見ると5手前から復活できる
+> ・途中経過は自動保存。閉じても続きから遊べる
+> ・日本語／英語の切り替え、効果音オン／オフ対応
 > ・短時間でサクッと遊べるので、スキマ時間にぴったり
 
 ### English
 - **Name:** Number Puzzle - 2048
 - **Subtitle:** Merge tiles and reach 2048
 - **Category:** Games > Puzzle
-- **Price:** Free (contains ads, in-app purchase to remove ads ¥480)
+- **Price:** Free (contains ads, in-app purchase to remove ads ¥500)
 - **Keywords:** 2048,number puzzle,puzzle,brain training,slide puzzle,merge,free game
 - **Description:**
 > A simple number puzzle: slide tiles, merge the same numbers, and grow them bigger and bigger. Reach 2048 to win.

@@ -2515,12 +2515,17 @@
     try{
       ensureAudio();
       if(!audioCtx || !seGain) return;
+      // BGMの bgmNote と同じスケジューリング方式（開始時刻を明示し、立ち上がり→保持→減衰）。
+      // iOS の WKWebView で即時 start＋即時減衰だと鳴らないケースがあるため、BGMで実績のある形に統一する。
+      var t0 = audioCtx.currentTime + 0.01;
       var o = audioCtx.createOscillator(), g = audioCtx.createGain();
       o.type = type || 'sine'; o.frequency.value = freq;
-      g.gain.setValueAtTime(gain || 0.06, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      var vol = gain || 0.06;
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(vol, t0 + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
       o.connect(g); g.connect(seGain); // SEは専用のゲインを通す（SE音量が独立に効く）
-      o.start(); o.stop(audioCtx.currentTime + dur);
+      o.start(t0); o.stop(t0 + dur + 0.05);
     }catch(e){}
   }
   function sndMove(){ beep(220, .07, 'triangle', .045); }

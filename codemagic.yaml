@@ -13,6 +13,11 @@ workflows:
         XCODE_SCHEME: "App"
         BUNDLE_ID: "com.yukiya.numberpuzzle"
       node: 20
+      # Back to latest (Xcode 27.2) to verify the UIScene migration:
+      # SceneDelegate + UIApplicationSceneManifest were added on 2026-12-04, so
+      # the iOS 27 SDK launch check should now pass. If the test build still
+      # fails to launch, fall back to xcode: 26.2 (the scene changes also work
+      # when built with Xcode 26).
       xcode: latest
       cocoapods: default
     scripts:
